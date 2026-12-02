@@ -228,6 +228,75 @@ async function createPin(){ var m=document.getElementById("newPinUser").value||"
 function withdraw(){ var upi=document.getElementById("upi").value; var amt=parseFloat(document.getElementById("amt").value); if(!upi||!amt){alert("UPI અને Amount ભરો");return;} if(!bonusUnlocked){alert("પહેલા 2 મિત્રોને Join કરાવો, તો જ Bonus Unlock થશે અને Withdraw થશે.");return;} if(amt<500){alert("Min ₹500 છે. તમારી પાસે "+fmt(earn)+" છે.");return;} if(amt>earn){alert("પૈસા ઓછા છે. Total: "+fmt(earn));return;} earn-=amt; document.getElementById("userEarn").innerText=fmt(earn); document.getElementById("wMsg").innerText="Withdraw Request મોકલાઈ ગઈ! ₹"+amt; document.getElementById("aWithdraw").innerText="1"; if(db) db.collection("withdrawals").add({mobile:currentMobile,name:currentName,upi:upi,amt:amt,time:new Date().toISOString()}); document.getElementById("livePayList").innerHTML="👤 "+currentName+" - ₹"+amt+" - "+upi; saveUserLive(); alert("Withdraw Request મોકલાઈ ગઈ! ₹"+amt); }
 function addBizAd(){var b=document.getElementById("bizName").value; var pr=document.getElementById("bizPrice").value; if(!b){alert("વેપારીનું નામ નાખો");return;} document.getElementById("bizMsg").innerText="✅ "+b+" ની Ad ઉમેરાઈ ગઈ! Price: "+pr;}
 try{var params=new URLSearchParams(window.location.search); var r=params.get("ref"); if(r){document.getElementById("referBy").value=r;}}catch(e){}
+// ===== TEAM TREE - PART 2 START =====
+function renderTeamTree(){
+  var el = document.getElementById("teamTree");
+  if(!el) return;
+  el.innerHTML = "લોડ થાય છે... રાહ જુઓ...";
+  if(!db){ el.innerHTML = "Internet નથી"; return; }
+
+  // બધા Users લાવો અને Tree બનાવો
+  db.collection("users").get().then(function(q){
+    var all = [];
+    q.forEach(function(d){ all.push(d.data()); });
+
+    // Level 1 = જેનો referBy તમારો Code છે
+    var l1 = all.filter(u => u.referBy == currentRefer);
+    var l1Refs = l1.map(u => u.refer);
+    // Level 2 = જેનો referBy Level 1 વાળાનો Code છે
+    var l2 = all.filter(u => l1Refs.includes(u.referBy));
+    var l2Refs = l2.map(u => u.refer);
+    var l3 = all.filter(u => l2Refs.includes(u.referBy));
+    var l3Refs = l3.map(u => u.refer);
+    var l4 = all.filter(u => l3Refs.includes(u.referBy));
+    var l4Refs = l4.map(u => u.refer);
+    var l5 = all.filter(u => l4Refs.includes(u.referBy));
+
+    // Numbers પણ અપડેટ કરો
+    document.getElementById("l1m").innerText = l1.length;
+    document.getElementById("l2m").innerText = l2.length;
+    document.getElementById("l3m").innerText = l3.length;
+    document.getElementById("l4m").innerText = l4.length;
+    document.getElementById("l5m").innerText = l5.length;
+
+    function oneBox(u){
+      var name = u.name || "User";
+      var mob = u.mobile ? String(u.mobile).slice(0,2)+"XXXXX"+String(u.mobile).slice(-3) : "";
+      var task = u.tasks || 0;
+      return `<div style="display:inline-block;background:#fff;color:#000;border:2px solid #2ecc71;padding:8px 10px;border-radius:10px;margin:5px;min-width:120px;"><b>${name}</b><br><span style="font-size:11px;">${mob}</span><br><span style="font-size:11px;">Tasks: ${task}</span></div>`;
+    }
+    function oneLevel(title, arr){
+      if(arr.length==0) return `<div style="margin-top:10px;"><span style="background:#145a1e;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;">${title} - 0</span><br><span style="font-size:12px;color:#aaa;">હજુ કોઈ નથી</span></div>`;
+      var h = `<div style="margin-top:10px;"><span style="background:#f1c40f;color:#000;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold;">${title} - ${arr.length}</span><br>`;
+      arr.forEach(u => { h += oneBox(u); });
+      h += `</div>`;
+      return h;
+    }
+
+    var html = `<div style="background:#f1c40f;color:#000;padding:8px;border-radius:8px;font-weight:bold;">🌳 YOU - ${currentName} (${currentRefer})</div>`;
+    html += `<div style="color:#f1c40f;">⬇️</div>`;
+    html += oneLevel("LEVEL 1", l1);
+    html += `<div style="color:#f1c40f;">⬇️</div>`;
+    html += oneLevel("LEVEL 2", l2);
+    html += `<div style="color:#f1c40f;">⬇️</div>`;
+    html += oneLevel("LEVEL 3", l3);
+    html += `<div style="color:#f1c40f;">⬇️</div>`;
+    html += oneLevel("LEVEL 4", l4);
+    html += `<div style="color:#f1c40f;">⬇️</div>`;
+    html += oneLevel("LEVEL 5", l5);
+
+    el.innerHTML = html;
+  }).catch(function(e){
+    el.innerHTML = "Error: "+e.message;
+  });
+}
+// Team Tab ખોલો એટલે Tree આપોઆપ ચાલે
+var oldShowUserTab = showUserTab;
+showUserTab = function(id, btn){
+  oldShowUserTab(id, btn);
+  if(id=='team'){ setTimeout(renderTeamTree, 500); }
+}
+// ===== TEAM TREE - PART 2 END =====
 window.addEventListener("load",function(){ autoLogin(); });
 </script>
 </body>
