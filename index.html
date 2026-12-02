@@ -174,25 +174,26 @@ var isAdmin=false, currentRefer="", currentMobile="", currentName="";
 var bonusUnlocked=false, refCount=0, bonusAmount=50;
 var earn=0, done=0, totalTasks=30, pinActive=false, adEarnTotal=0, bizCount=0, levelClaimed=0, allPins=[];
 function doLogin(){
-  var nameInput = document.querySelector('input[placeholder*="નામ"]');
-  var mobInput = document.querySelector('input[placeholder*="Mobile"]');
-  var passInput = document.querySelector('input[placeholder*="Password"]');
-  var refInput = document.querySelector('input[placeholder*="Refer"]');
-
-  var name = nameInput ? nameInput.value.trim() : "";
-  var mob = mobInput ? mobInput.value.trim() : "";
-  var pass = passInput ? passInput.value.trim() : "";
+  var name = document.getElementById("userName").value.trim();
+  var mob = document.getElementById("userMobile").value.trim();
+  var pass = document.getElementById("userPass").value.trim();
+  var ref = document.getElementById("referBy").value.trim();
 
   if(!name){ alert("પહેલા તમારું નામ લખો"); return; }
-  if(!mob || mob.length < 10){ alert("સાચો મોબાઈલ નંબર લખો"); return; }
-  if(!pass){ alert("પાસવર્ડ લખો - ઓછામાં ઓછા 4 અંક"); return; }
+  if(!mob || mob.length < 10){ alert("સાચો મોબાઈલ નંબર લખો - 10 અંક"); return; }
+  if(!pass || pass.length < 4){ alert("પાસવર્ડ ઓછામાં ઓછા 4 અંક લખો"); return; }
 
+  currentName = name;
+  currentMobile = mob;
+  currentRefer = makeReferCode(name, mob);
   localStorage.setItem("userName", name);
   localStorage.setItem("userMobile", mob);
   localStorage.setItem("userPass", pass);
-  if(refInput) localStorage.setItem("userRefer", refInput.value.trim());
+  localStorage.setItem("tmpPass", pass);
+  localStorage.setItem("userRefer", ref);
+  localStorage.setItem("lastUser", mob);
 
-  alert("Welcome " + name + "! Login થઈ ગયું.");
+  alert("Welcome " + name + "! Login થઈ ગયું. Refer Code: " + currentRefer);
   location.reload();
 }
 function checkAdmin(){
