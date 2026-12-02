@@ -152,7 +152,8 @@ td,th{border:1px solid #444;padding:6px;text-align:center}th{background:#145a1e}
 <div class="card hidden" id="u-withdraw"><h3>💰 Withdrawal - Min ₹500</h3><p style="font-size:13px;color:#a9f5b2;">Bonus Unlock હોય + ₹500 થાય ત્યારે જ Withdraw થશે.</p><input id="upi" placeholder="UPI ID / Mobile"><input type="number" id="amt" placeholder="Amount (Min ₹500)"><button class="btn btn-y" onclick="withdraw()">Withdraw Request મોકલો</button><p id="wMsg" style="text-align:center;margin-top:8px;color:#2ecc71"></p></div>
 <div class="card hidden" id="u-support"><h3>🆘 Support</h3><textarea id="ticketText" placeholder="તમારો પ્રશ્ન લખો..."></textarea><button class="btn" onclick="sendTicket()">Ticket મોકલો</button><table><tr><th>Ticket</th><th>Status</th></tr><tr><td id="ticketHis">કોઈ Ticket નથી</td><td>Open</td></tr></table></div>
 </div><div id="adminPanel" class="hidden">
-<div class="card"><h3>🛡️ Admin Dashboard - LIVE</h3><p>Total Users: <b id="aUsers">0</b> | Total Earning: <b id="aEarn">₹0.00</b> | Withdraw: <b id="aWithdraw">0</b> | Traffic: <b id="aTraffic">0 Views</b> | Admin Charge: <b id="aCharge">₹0</b></p></div>
+<div class="card"><h3>🛡️ Admin Dashboard - LIVE</h3><p>Total Users: <b id="aUsers">0</b> | Total Earning: <b id="aEarn">₹0.00</b> | Withdraw: <b id="aWithdraw">0</b> | Traffic: <b id="aTraffic">0 Views</b> | Admin Charge: <b id="aCharge">₹0</b></p>
+<p style="margin-top:10px;background:#000;padding:10px;border-radius:8px;border:1px solid #f1c40f;">👀 Total Visitors: <b id="totalVisitors" style="color:#f1c40f;font-size:22px;">0</b> | આજના Visitors: <b id="todayVisitors" style="color:#2ecc71;font-size:22px;">0</b></p></div>
 <div class="menu" id="adminMenu"><button class="active" onclick="showAdminTab('adash',this)">Dashboard</button><button onclick="showAdminTab('apin',this)">Pin</button><button onclick="showAdminTab('areg',this)">Registration</button><button onclick="showAdminTab('ateam',this)">Our Team</button><button onclick="showAdminTab('aad',this)">Ad View</button><button onclick="showAdminTab('apay',this)">Payment</button><button onclick="showAdminTab('acomm',this)">Commission</button><button onclick="showAdminTab('asup',this)">Support</button></div>
 <div class="card" id="a-adash"><h3>Admin Dashboard</h3><p>Plan ₹502 - Level: 50 / 50 / 100 / 50 / 50 = ₹300 - 15% કાપીને ₹255 + Bonus ₹50</p><button class="btn btn-y" onclick="copyLink()">📋 20 મિત્રોને મોકલવાની લિંક</button><div id="liveUsersList" style="margin-top:10px;font-size:13px;">Live Users અહીં દેખાશે...</div></div>
 <div class="card hidden" id="a-apin"><h3>📌 Pin - Bulk Generate</h3><select id="pinCount"><option value="50">50 Pin</option><option value="100">100 Pin</option><option value="200">200 Pin</option><option value="10">10 Pin - Test</option></select><button class="btn btn-y" onclick="generateBulkPins()">⚡ Pin બનાવો</button><button class="btn" onclick="copyPins()">📋 Pin Copy કરો</button><div class="pin-list" id="pinList">હજુ Pin બન્યા નથી.</div><input id="newPinUser" placeholder="Mobile નાખો"><button class="btn" onclick="createPin()">Pin Create કરો</button></div>
@@ -297,6 +298,40 @@ showUserTab = function(id, btn){
   if(id=='team'){ setTimeout(renderTeamTree, 500); }
 }
 // ===== TEAM TREE - PART 2 END =====
+// ===== VISITOR COUNTER START =====
+function trackVisit(){
+  try{
+    if(!db) return;
+    var today = new Date().toISOString().slice(0,10);
+    // Total વધારો
+    db.collection("stats").doc("visitors").get().then(function(doc){
+      var total = 0;
+      if(doc.exists) total = doc.data().total || 0;
+      total = total + 1;
+      db.collection("stats").doc("visitors").set({total: total});
+      var el = document.getElementById("totalVisitors");
+      if(el) el.innerText = total;
+    });
+    // આજના વધારો
+    db.collection("stats").doc("today_"+today).get().then(function(doc){
+      var c = 0;
+      if(doc.exists) c = doc.data().count || 0;
+      c = c + 1;
+      db.collection("stats").doc("today_"+today).set({count: c, date: today});
+      var el2 = document.getElementById("todayVisitors");
+      if(el2) el2.innerText = c;
+    });
+    // Admin માટે લોડ કરતી વખતે જૂનો આંકડો બતાવો
+    db.collection("stats").doc("visitors").get().then(function(doc){
+      if(doc.exists){
+        var el = document.getElementById("totalVisitors");
+        if(el) el.innerText = doc.data().total || 0;
+      }
+    });
+  }catch(e){}
+}
+trackVisit();
+// ===== VISITOR COUNTER END =====
 window.addEventListener("load",function(){ autoLogin(); });
 </script>
 </body>
