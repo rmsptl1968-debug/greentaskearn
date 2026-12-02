@@ -185,7 +185,7 @@ async function syncPinFromCloud(){ try{ if(!db||!currentMobile) return; var d=aw
 async function renderTeamTree(){
   var box=document.getElementById("teamTree"); if(!box) return;
   var html='<div class="tree-box"><b>👤 '+ (currentName||"YOU") +'</b><span>'+ (currentRefer||"") +'</span><span>YOU - Top</span></div>';
-  if(!db||!currentRefer){ box.innerHTML=html+'<br><span
-.btn, .offer-btn, .menu button, .topbar button, .task button{padding:18px 10px !important;font-size:19px !important;min-height:58px !important} style="color:#aaa;font-size:12px;">Login પછી Team અહીં દેખાશે</span>'; return; }
+  if(!db||!currentRefer)
+{ box.innerHTML=html+'<br><span style="color:#aaa;font-size:12px;">Login પછી Team અહીં દેખાશે</span>'; return; }
   try{
     var all={}; var snap=await db.collection("users").get(); snap.forEach(function(d){ var u=d.data
