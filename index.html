@@ -50,4 +50,185 @@ button{border:0;border-radius:6px;padding:12px;font-size:16px;font-weight:700;cu
 <div id="page-home">
 <div class="card">
 <div class="small">મારું બેલેન્સ</div>
-<div class="big">₹ <span id="bal
+<div class="big">₹ <span id="bal">0</span></div>
+<div class="row">
+<button class="btn-green" onclick="showPage('recharge')">Recharge</button>
+<button class="btn-orange" onclick="showPage('withdraw')">Withdraw</button>
+</div>
+<div class="badge">મારો Refer Code: <b id="myRefer">-</b></div>
+</div>
+
+<div class="card">
+<h3>🎮 Game - 1 Min</h3>
+<div class="small">Period: <b id="period">-</b> | Time: <b id="timer">60</b> sec</div>
+<div style="text-align:center;margin:10px 0"><span id="lastResult" class="num">?</span></div>
+<div class="row">
+<button class="btn-green" onclick="playGame('Green')">🟢 Green</button>
+<button class="btn-red" onclick="playGame('Red')">🔴 Red</button>
+</div>
+<div class="row">
+<button class="btn-blue" onclick="playGame('Big')">Big</button>
+<button class="btn-dark" onclick="playGame('Small')">Small</button>
+</div>
+<input id="betAmt" type="number" value="10" placeholder="Amount">
+<p class="small">જીતશો તો 2x મળશે.</p>
+</div>
+
+<div class="card">
+<h3>🎡 Spin - ₹10</h3>
+<button class="btn-blue" onclick="doSpin()">Spin કરો</button>
+<p class="small" id="spinMsg"></p>
+</div>
+</div>
+
+<div id="page-recharge" class="hide">
+<div class="card"><h3>Recharge</h3>
+<input id="rechAmt" type="number" placeholder="Amount - દા.ત. 100">
+<button class="btn-green" onclick="doRecharge()">Recharge કરો</button>
+<p class="small">ટેસ્ટ માટે તરત બેલેન્સમાં ઉમેરાઈ જશે.</p>
+</div>
+</div>
+
+<div id="page-withdraw" class="hide">
+<div class="card"><h3>Withdraw</h3>
+<input id="wdAmt" type="number" placeholder="Amount">
+<input id="wdUpi" placeholder="UPI ID">
+<button class="btn-orange" onclick="doWithdraw()">Withdraw કરો</button>
+<p class="small" id="wdMsg"></p>
+</div>
+</div>
+
+<div id="page-team" class="hide">
+<div class="card"><h3>👥 My Team</h3>
+<p>Refer Code: <b id="myRefer2">-</b></p>
+<p>તમારી લિંક મિત્રોને મોકલો, એમના Recharge પર કમિશન મળશે.</p>
+<button class="btn-blue" onclick="copyRefer()">Refer Code Copy કરો</button>
+</div>
+</div>
+
+<div id="page-profile" class="hide">
+<div class="card"><h3>👤 Profile</h3>
+<p>નામ: <b id="pName"></b></p>
+<p>Mobile: <b id="pMobile"></b></p>
+<p>બેલેન્સ: ₹ <b id="pBal"></b></p>
+<button class="btn-red" onclick="doLogout()">Logout</button>
+</div>
+</div>
+
+</div>
+
+<div class="nav">
+<button onclick="showPage('home')" id="n-home" class="on">Home</button>
+<button onclick="showPage('recharge')" id="n-recharge">Recharge</button>
+<button onclick="showPage('withdraw')" id="n-withdraw">Withdraw</button>
+<button onclick="showPage('team')" id="n-team">Team</button>
+<button onclick="showPage('profile')" id="n-profile">Profile</button>
+</div>
+
+<script>
+var bal = Number(localStorage.getItem("bal") || 0);
+var myName = localStorage.getItem("userName") || "";
+var myMob = localStorage.getItem("userMobile") || "";
+
+function doLogin(){
+  var n = document.getElementById("userName").value.trim();
+  var m = document.getElementById("userMobile").value.trim();
+  var p = document.getElementById("userPass").value.trim();
+  if(!n){ alert("નામ લખો"); return; }
+  if(!m || m.length < 10){ alert("સાચો Mobile લખો"); return; }
+  if(!p){ alert("Password લખો"); return; }
+  localStorage.setItem("userName", n);
+  localStorage.setItem("userMobile", m);
+  localStorage.setItem("userPass", p);
+  localStorage.setItem("myRefer", "RAM" + m.slice(-4));
+  alert("Welcome " + n + "! Login થઈ ગયું");
+  location.reload();
+}
+function doLogout(){
+  localStorage.removeItem("userName");
+  localStorage.removeItem("userMobile");
+  location.reload();
+}
+function refresh(){
+  document.getElementById("bal").innerText = bal;
+  document.getElementById("pBal").innerText = bal;
+  document.getElementById("pName").innerText = myName;
+  document.getElementById("pMobile").innerText = myMob;
+  var rc = localStorage.getItem("myRefer") || "-";
+  document.getElementById("myRefer").innerText = rc;
+  document.getElementById("myRefer2").innerText = rc;
+}
+function showPage(p){
+  var pages = ["home","recharge","withdraw","team","profile"];
+  for(var i=0;i<pages.length;i++){
+    document.getElementById("page-"+pages[i]).classList.add("hide");
+    document.getElementById("n-"+pages[i]).classList.remove("on");
+  }
+  document.getElementById("page-"+p).classList.remove("hide");
+  document.getElementById("n-"+p).classList.add("on");
+}
+function playGame(choice){
+  var amt = Number(document.getElementById("betAmt").value || 10);
+  if(amt > bal){ alert("બેલેન્સ ઓછું છે. પહેલા Recharge કરો"); return; }
+  var num = Math.floor(Math.random()*10);
+  document.getElementById("lastResult").innerText = num;
+  var win = false;
+  if(choice==="Green" && num%2===1) win=true;
+  if(choice==="Red" && num%2===0) win=true;
+  if(choice==="Big" && num>=5) win=true;
+  if(choice==="Small" && num<5) win=true;
+  if(win){ bal = bal + amt; alert("જીતી ગયા! +₹"+amt); }
+  else{ bal = bal - amt; alert("હારી ગયા. નંબર હતો: "+num); }
+  localStorage.setItem("bal", bal);
+  refresh();
+}
+function doRecharge(){
+  var a = Number(document.getElementById("rechAmt").value || 0);
+  if(a<=0){ alert("Amount લખો"); return; }
+  bal = bal + a;
+  localStorage.setItem("bal", bal);
+  refresh();
+  alert("Recharge થઈ ગયું ₹"+a);
+  showPage("home");
+}
+function doWithdraw(){
+  var a = Number(document.getElementById("wdAmt").value || 0);
+  if(a<=0){ alert("Amount લખો"); return; }
+  if(a>bal){ alert("બેલેન્સ ઓછું છે"); return; }
+  bal = bal - a;
+  localStorage.setItem("bal", bal);
+  refresh();
+  document.getElementById("wdMsg").innerText = "Withdraw Request મોકલાઈ ગઈ ₹"+a;
+  alert("Withdraw Request મોકલાઈ ગઈ");
+}
+function doSpin(){
+  if(bal<10){ alert("Spin માટે ₹10 જોઈએ"); return; }
+  bal = bal - 10;
+  var prize = [0,5,10,20,0,50][Math.floor(Math.random()*6)];
+  bal = bal + prize;
+  localStorage.setItem("bal", bal);
+  refresh();
+  document.getElementById("spinMsg").innerText = "તમને ₹"+prize+" મળ્યા!";
+  alert("Spin: ₹"+prize+" મળ્યા!");
+}
+function copyRefer(){
+  var rc = localStorage.getItem("myRefer") || "";
+  navigator.clipboard.writeText(rc);
+  alert("Copy થઈ ગયું: "+rc);
+}
+if(myName && myMob){
+  document.getElementById("loginBox").classList.add("hide");
+  document.getElementById("mainBox").classList.remove("hide");
+  refresh();
+}
+var sec = 60;
+setInterval(function(){
+  sec--;
+  if(sec<=0) sec=60;
+  document.getElementById("timer").innerText = sec;
+  var d = new Date();
+  document.getElementById("period").innerText = "" + d.getFullYear() + (d.getMonth()+1) + d.getDate() + d.getHours() + d.getMinutes();
+},1000);
+</script>
+</body>
+</html>
