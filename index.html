@@ -77,51 +77,6 @@ td,th{border:1px solid #444;padding:6px;text-align:center}th{background:#145a1e}
 <div class="header"><h1>🌿 Green <span>Task Earn</span></h1><p>જે આવશે.. શરુ કરશે.. એ કમાશે..</p><p>રોજેરોજ Ad જુવો.. Ad આપો અને Reward મેળવો</p><p class="live">● LIVE - Ahmedabad Team - Rameshkumar Patel</p></div><!-- MY BRAIN TEST BUTTON -->
 <a href="mybraintest.html" style="display:block;text-align:center;background:linear-gradient(90deg,#6A00FF,#FF2D55);color:#fff;padding:16px;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:12px;font-size:19px;line-height:1.4;">🧠 My Brain Test - FREE Test આપો 👆<br><span style="font-size:13px;font-weight:normal;color:#FFE800;">ગુજરાતી • हिन्दी • English • ધોરણ 5 થી 10 • 40 સવાલ • 20 મિનિટ • 100% FREE<br>Jayesh School Thakkarnagar માટે ખાસ</span></a>
 <!-- BUTTON END -->
-
-<!-- MY TALENT AND POWER - BANNER START -->
-<div class="talent-banner">
-<div style="font-size:32px;">⭐💪🧠</div>
-<h2>MY TALENT AND POWER</h2>
-<p>ધોરણ 5 થી 10 માટે • 750 સવાલ • 100% FREE Test</p>
-<p style="color:#fff;font-size:12px;">Rameshkumar Patel - 9904078804 • કોઈ Pin નથી • કોઈ પૈસા નથી</p>
-<button onclick="openTalent()" style="background:#FFE800;color:#000;border:0;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px;font-size:17px;cursor:pointer;">📝 FREE Test આપો - Click કરો 👆</button>
-</div>
-
-<!-- MY TALENT AND POWER - APP START -->
-<div id="talentApp" style="display:none;background:#fff;color:#000;border-radius:16px;padding:14px;margin-top:12px;">
-<div style="text-align:center;font-size:40px;">⭐💪🧠</div>
-<h2 style="text-align:center;color:#6A00FF;">MY TALENT AND POWER</h2>
-<p style="text-align:center;font-size:13px;color:#555;">Rameshkumar Patel | 9904078804<br>ધોરણ 5 થી 10 • દરેક ધોરણ 125 સવાલ • કુલ 750 • 100% FREE</p>
-<label style="font-weight:bold;">પૂરું નામ *</label><input id="tName" class="talent-input" placeholder="દા.ત. પ્રિયા પટેલ">
-<label style="font-weight:bold;">WhatsApp નંબર *</label><input id="tPhone" class="talent-input" placeholder="9904078804">
-<label style="font-weight:bold;">સ્કૂલનું નામ</label><input id="tSchool" class="talent-input" placeholder="સ્કૂલનું નામ">
-<label style="font-weight:bold;">ધોરણ પસંદ કરો *</label>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;">
-<button onclick="pickTStd(5,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 5</button>
-<button onclick="pickTStd(6,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 6</button>
-<button onclick="pickTStd(7,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 7</button>
-<button onclick="pickTStd(8,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 8</button>
-<button onclick="pickTStd(9,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 9</button>
-<button onclick="pickTStd(10,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 10</button>
-</div>
-<button onclick="startTalent()" style="width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#FF2D55,#6A00FF);color:#fff;font-weight:bold;margin-top:12px;font-size:16px;">આગળ ➡️ Test શરૂ કરો</button>
-<div id="tTestBox" style="display:none;margin-top:12px;">
-<h3 id="tTitle"></h3><p id="tQCount"></p>
-<div style="background:#FFF8E1;padding:12px;border-radius:10px;"><b id="tQText"></b><div id="tOpts"></div></div>
-<button onclick="nextTQ()" style="width:100%;padding:12px;border:0;border-radius:10px;background:#6A00FF;color:#fff;font-weight:bold;margin-top:10px;">આગળ ➡️</button>
-</div>
-<div id="tResultBox" style="display:none;margin-top:12px;background:#E8FFE8;padding:12px;border-radius:10px;text-align:center;">
-<h3>🎉 રિપોર્ટ તૈયાર!</h3>
-<p>ID: <b id="tRID"></b> | નામ: <b id="tRName"></b> | ધોરણ: <b id="tRStd"></b></p>
-<h2 id="tRScore" style="color:#6A00FF;"></h2>
-<p id="tRMsg"></p>
-<p id="tRAdvice" style="background:#fff;padding:10px;border-radius:8px;text-align:left;"></p>
-<button onclick="sendTalentWA()" style="width:100%;padding:12px;border:0;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;margin-top:8px;">📲 WhatsApp પર રિપોર્ટ મોકલો</button>
-<button onclick="closeTalent()" style="width:100%;padding:10px;border:0;border-radius:10px;background:#333;color:#fff;font-weight:bold;margin-top:8px;">⬅️ પાછા જાઓ</button>
-</div>
-</div>
-<!-- MY TALENT AND POWER - APP END -->
-
 <div class="bonus-banner">🎁 <span style="font-size:22px;">JOINING BONUS ₹10</span> 🎁<br>Join કરો + 2 મિત્રોને FREE Join કરાવો = ₹10 Unlock<br><small>₹500 થાય એટલે સીધા Bank / UPI માં Withdraw</small></div>
 <div class="vyapari-box"><div class="vyapari-inner">
 <div class="vyapari-head">🟢 અમદાવાદના વેપારીની Ad <span>● LIVE</span></div>
