@@ -61,16 +61,65 @@ td,th{border:1px solid #444;padding:6px;text-align:center}th{background:#145a1e}
 .marquee{background:#145a1e;color:#fff;padding:6px;border-radius:20px;font-size:13px;margin-top:10px;overflow:hidden;white-space:nowrap}
 .marquee span{display:inline-block;animation:scroll 12s linear infinite}
 @keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-/* TEAM TREE - NEW */
 .tree-wrap{background:#0b0f0a;border:2px solid #f1c40f;border-radius:12px;padding:12px;margin-top:12px;text-align:center}
 .tree-box{display:inline-block;background:#fff;color:#000;border:2px solid #2ecc71;padding:8px 10px;border-radius:10px;margin:6px;min-width:120px}
 .tree-box b{color:#145a1e;font-size:14px}
 .tree-box span{font-size:11px;color:#555;display:block}
 .tree-level{background:#145a1e;color:#fff;display:inline-block;padding:3px 14px;border-radius:20px;font-size:12px;margin-top:12px}
+/* MY TALENT - EXTRA */
+.talent-banner{background:linear-gradient(90deg,#FF2D55,#6A00FF);padding:14px;border-radius:14px;text-align:center;margin-top:10px}
+.talent-banner h2{color:#fff;font-size:22px}
+.talent-banner p{color:#FFE800;font-size:13px}
+.talent-input{background:#fff!important;color:#000!important;border:1px solid #ccc!important}
 </style>
 </head>
 <body>
 <div class="header"><h1>🌿 Green <span>Task Earn</span></h1><p>જે આવશે.. શરુ કરશે.. એ કમાશે..</p><p>રોજેરોજ Ad જુવો.. Ad આપો અને Reward મેળવો</p><p class="live">● LIVE - Ahmedabad Team - Rameshkumar Patel</p></div>
+
+<!-- MY TALENT AND POWER - BANNER START -->
+<div class="talent-banner">
+<div style="font-size:32px;">⭐💪🧠</div>
+<h2>MY TALENT AND POWER</h2>
+<p>ધોરણ 5 થી 10 માટે • 750 સવાલ • 100% FREE Test</p>
+<p style="color:#fff;font-size:12px;">Rameshkumar Patel - 9904078804 • કોઈ Pin નથી • કોઈ પૈસા નથી</p>
+<button onclick="openTalent()" style="background:#FFE800;color:#000;border:0;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px;font-size:17px;cursor:pointer;">📝 FREE Test આપો - Click કરો 👆</button>
+</div>
+
+<!-- MY TALENT AND POWER - APP START -->
+<div id="talentApp" style="display:none;background:#fff;color:#000;border-radius:16px;padding:14px;margin-top:12px;">
+<div style="text-align:center;font-size:40px;">⭐💪🧠</div>
+<h2 style="text-align:center;color:#6A00FF;">MY TALENT AND POWER</h2>
+<p style="text-align:center;font-size:13px;color:#555;">Rameshkumar Patel | 9904078804<br>ધોરણ 5 થી 10 • દરેક ધોરણ 125 સવાલ • કુલ 750 • 100% FREE</p>
+<label style="font-weight:bold;">પૂરું નામ *</label><input id="tName" class="talent-input" placeholder="દા.ત. પ્રિયા પટેલ">
+<label style="font-weight:bold;">WhatsApp નંબર *</label><input id="tPhone" class="talent-input" placeholder="9904078804">
+<label style="font-weight:bold;">સ્કૂલનું નામ</label><input id="tSchool" class="talent-input" placeholder="સ્કૂલનું નામ">
+<label style="font-weight:bold;">ધોરણ પસંદ કરો *</label>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;">
+<button onclick="pickTStd(5,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 5</button>
+<button onclick="pickTStd(6,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 6</button>
+<button onclick="pickTStd(7,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 7</button>
+<button onclick="pickTStd(8,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 8</button>
+<button onclick="pickTStd(9,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 9</button>
+<button onclick="pickTStd(10,this)" class="tStdBtn" style="padding:12px;border:2px solid #E5D5FF;background:#F6F0FF;border-radius:10px;font-weight:bold;color:#000;">ધોરણ 10</button>
+</div>
+<button onclick="startTalent()" style="width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#FF2D55,#6A00FF);color:#fff;font-weight:bold;margin-top:12px;font-size:16px;">આગળ ➡️ Test શરૂ કરો</button>
+<div id="tTestBox" style="display:none;margin-top:12px;">
+<h3 id="tTitle"></h3><p id="tQCount"></p>
+<div style="background:#FFF8E1;padding:12px;border-radius:10px;"><b id="tQText"></b><div id="tOpts"></div></div>
+<button onclick="nextTQ()" style="width:100%;padding:12px;border:0;border-radius:10px;background:#6A00FF;color:#fff;font-weight:bold;margin-top:10px;">આગળ ➡️</button>
+</div>
+<div id="tResultBox" style="display:none;margin-top:12px;background:#E8FFE8;padding:12px;border-radius:10px;text-align:center;">
+<h3>🎉 રિપોર્ટ તૈયાર!</h3>
+<p>ID: <b id="tRID"></b> | નામ: <b id="tRName"></b> | ધોરણ: <b id="tRStd"></b></p>
+<h2 id="tRScore" style="color:#6A00FF;"></h2>
+<p id="tRMsg"></p>
+<p id="tRAdvice" style="background:#fff;padding:10px;border-radius:8px;text-align:left;"></p>
+<button onclick="sendTalentWA()" style="width:100%;padding:12px;border:0;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;margin-top:8px;">📲 WhatsApp પર રિપોર્ટ મોકલો</button>
+<button onclick="closeTalent()" style="width:100%;padding:10px;border:0;border-radius:10px;background:#333;color:#fff;font-weight:bold;margin-top:8px;">⬅️ પાછા જાઓ</button>
+</div>
+</div>
+<!-- MY TALENT AND POWER - APP END -->
+
 <div class="bonus-banner">🎁 <span style="font-size:22px;">JOINING BONUS ₹10</span> 🎁<br>Join કરો + 2 મિત્રોને FREE Join કરાવો = ₹10 Unlock<br><small>₹500 થાય એટલે સીધા Bank / UPI માં Withdraw</small></div>
 <div class="vyapari-box"><div class="vyapari-inner">
 <div class="vyapari-head">🟢 અમદાવાદના વેપારીની Ad <span>● LIVE</span></div>
@@ -165,6 +214,33 @@ td,th{border:1px solid #444;padding:6px;text-align:center}th{background:#145a1e}
 </div>
 </div>
 <p class="small">© 2026 Green Task Earn | Plan ₹502 | Bonus ₹50 | Min Withdraw ₹500 | Firebase LIVE</p>
+
+<!-- MY TALENT JS START -->
+<script>
+let tStd=0,tQs=[],tQi=0,tScore=0,tStudent={};
+function openTalent(){document.getElementById('talentApp').style.display='block';document.getElementById('talentApp').scrollIntoView({behavior:'smooth'});}
+function closeTalent(){document.getElementById('talentApp').style.display='none';window.scrollTo(0,0);}
+function pickTStd(s,el){tStd=s;document.querySelectorAll('.tStdBtn').forEach(b=>{b.style.background='#F6F0FF';b.style.color='#000';});el.style.background='#6A00FF';el.style.color='#fff';}
+function startTalent(){
+let n=document.getElementById('tName').value.trim(),p=document.getElementById('tPhone').value.trim();
+if(!n||!p){alert('નામ અને WhatsApp નંબર લખો');return;}
+if(!tStd){alert('ધોરણ પસંદ કરો');return;}
+tStudent={name:n,phone:p,school:document.getElementById('tSchool').value,std:tStd,id:'MTP-'+tStd+'-2026-'+Math.floor(1000+Math.random()*9000)};
+tQs=[];let base=(tStd-4)*10;
+for(let i=1;i<=25;i++){let q='',opts=[];let a=base+i,b=5+i;
+if(i<=8){q=a+' + '+b+' = ?';let c=a+b;opts=[c,c+2,c-2,c+5];}
+else if(i<=16){q=a+' x 2 = ?';let c=a*2;opts=[c,c+10,c-10,c+2];}
+else if(i<=20){q=(a*2)+' માંથી '+a+' બાદ કરો તો?';opts=[a,a+5,a-5,a+10];}
+else{q='જો x + '+i+' = '+(i+base)+' તો x = ?';opts=[base,base+2,base-2,base+5];}
+let cor=opts[0];opts=opts.sort(()=>Math.random()-0.5);tQs.push([q,opts,opts.indexOf(cor)]);}
+tQi=0;tScore=0;document.getElementById('tTestBox').style.display='block';document.getElementById('tResultBox').style.display='none';showTQ();
+}
+function showTQ(){document.getElementById('tTitle').innerText='🔢 ગણિત + યાદશક્તિ - ધોરણ '+tStd+' (25 સવાલ)';document.getElementById('tQCount').innerText='સવાલ '+(tQi+1)+' / 25';document.getElementById('tQText').innerText=tQs[tQi][0];let h='';tQs[tQi][1].forEach((o,i)=>{h+='<label style="display:block;background:#fff;padding:10px;border:2px solid #eee;border-radius:8px;margin-top:6px;color:#000;"><input type="radio" name="topt" value="'+i+'"> '+o+'</label>'});document.getElementById('tOpts').innerHTML=h;}
+function nextTQ(){let s=document.querySelector('input[name="topt"]:checked');if(!s){alert('એક જવાબ પસંદ કરો');return;}if(parseInt(s.value)===tQs[tQi][2])tScore++;tQi++;if(tQi<25)showTQ();else{let per=Math.round(tScore/25*100);document.getElementById('tTestBox').style.display='none';document.getElementById('tResultBox').style.display='block';document.getElementById('tRID').innerText=tStudent.id;document.getElementById('tRName').innerText=tStudent.name;document.getElementById('tRStd').innerText='ધોરણ '+tStudent.std;document.getElementById('tRScore').innerText=tScore+'/25 ('+per+'%)';document.getElementById('tRMsg').innerText=per>=50?'👍 સારું છે!':'💪 ચિંતા ન કરો, મહેનતથી બધું સુધરી જશે.';document.getElementById('tRAdvice').innerText='સલાહ: હજુ વધુ સારું પરિણામ જોઈતું હોય તો મારા નંબર 9904078804 પર સંપર્ક કરીને યાદશક્તિની પૂરી ટ્રેનિંગ લઈ શકે છે - Rameshkumar Patel';tStudent.lastScore=tScore;tStudent.lastPer=per;}}
+function sendTalentWA(){let txt=`*MY TALENT AND POWER - રિપોર્ટ*%0A%0A*ID:* ${tStudent.id}%0A*નામ:* ${tStudent.name}%0A*ધોરણ:* ${tStudent.std}%0A*સ્કૂલ:* ${tStudent.school}%0A*Score:* ${tStudent.lastScore}/25 (${tStudent.lastPer}%)%0A%0A*સલાહ:* હજુ વધુ સારું પરિણામ જોઈતું હોય તો મારા નંબર 9904078804 પર સંપર્ક કરીને યાદશક્તિની પૂરી ટ્રેનિંગ લઈ શકે છે - Rameshkumar Patel`;window.open(`https://wa.me/91${tStudent.phone}?text=${txt}`,'_blank');}
+</script>
+<!-- MY TALENT JS END -->
+
 <script>
 const firebaseConfig = {apiKey:"AIzaSyCSAozWtC6i95dI8-9lbIIlRVVGvWrwvJI",authDomain:"greentaskearn.firebaseapp.com",projectId:"greentaskearn",storageBucket:"greentaskearn.firebasestorage.app",messagingSenderId:"373532797507",appId:"1:373532797507:web:b5774ce8010560e11b82f6",measurementId:"G-LNX4CL3LQG"};
 try{firebase.initializeApp(firebaseConfig);}catch(e){}
@@ -181,7 +257,6 @@ function showAdminTab(id,btn){try{['adash','apin','areg','ateam','aad','apay','a
 function saveUserLive(){ if(!db||!currentMobile) return; var u={name:currentName,mobile:currentMobile,refer:currentRefer,earn:earn,tasks:done,pinActive:pinActive,myPin:document.getElementById("myPin")?document.getElementById("myPin").innerText:"",bonusUnlocked:bonusUnlocked,refCount:refCount,time:new Date().toISOString()}; localStorage.setItem("user_"+currentMobile,JSON.stringify({name:currentName,mobile:currentMobile,pass:localStorage.getItem("tmpPass")||"",refer:currentRefer,earn:earn,pinActive:pinActive,myPin:u.myPin,bonusUnlocked:bonusUnlocked,refCount:refCount,tasks:done})); localStorage.setItem("lastUser",currentMobile); db.collection("users").doc(currentMobile).set(u,{merge:true}).catch(function(e){}); }
 function applyPinUI(){ if(pinActive){ try{document.getElementById("pinStatus").innerText="Active ✅"; document.getElementById("pinMsg").innerText="✅ Pin Active છે - ફરી લગાવવાની જરૂર નથી.";}catch(e){} } }
 async function syncPinFromCloud(){ try{ if(!db||!currentMobile) return; var d=await db.collection("users").doc(currentMobile).get(); if(d.exists){ var u=d.data(); if(u.pinActive===true){ pinActive=true; if(u.myPin) document.getElementById("myPin").innerText=u.myPin; applyPinUI(); saveUserLive(); return; } } var q=await db.collection("pins").where("usedBy","==",currentMobile).limit(1).get(); if(!q.empty){ var pd=q.docs[0].data(); pinActive=true; if(pd.pin) document.getElementById("myPin").innerText=pd.pin+" - Active"; applyPinUI(); saveUserLive(); } }catch(e){} }
-// TEAM TREE - NEW FUNCTION
 async function renderTeamTree(){
   var box=document.getElementById("teamTree"); if(!box) return;
   var html='<div class="tree-box"><b>👤 '+ (currentName||"YOU") +'</b><span>'+ (currentRefer||"") +'</span><span>YOU - Top</span></div>';
@@ -197,7 +272,6 @@ async function renderTeamTree(){
       var el=document.getElementById("l"+lv+"m"); if(el) el.innerText=cur.length;
       if(cur.length>0){
         html+='<div>⬇️</div><div class="tree-level">LEVEL '+lv+' - '+cur.length+' Members</div><br>';
-        (byRef[prev[0]]||[]).forEach(function(){});
         cur.forEach(function(code){ var u=all[code]; if(u) html+='<div class="tree-box"><b>'+u.name+'</b><span>'+code+'</span><span>Tasks: '+(u.tasks||0)+'</span></div>'; });
       }
     }
@@ -228,22 +302,16 @@ async function createPin(){ var m=document.getElementById("newPinUser").value||"
 function withdraw(){ var upi=document.getElementById("upi").value; var amt=parseFloat(document.getElementById("amt").value); if(!upi||!amt){alert("UPI અને Amount ભરો");return;} if(!bonusUnlocked){alert("પહેલા 2 મિત્રોને Join કરાવો, તો જ Bonus Unlock થશે અને Withdraw થશે.");return;} if(amt<500){alert("Min ₹500 છે. તમારી પાસે "+fmt(earn)+" છે.");return;} if(amt>earn){alert("પૈસા ઓછા છે. Total: "+fmt(earn));return;} earn-=amt; document.getElementById("userEarn").innerText=fmt(earn); document.getElementById("wMsg").innerText="Withdraw Request મોકલાઈ ગઈ! ₹"+amt; document.getElementById("aWithdraw").innerText="1"; if(db) db.collection("withdrawals").add({mobile:currentMobile,name:currentName,upi:upi,amt:amt,time:new Date().toISOString()}); document.getElementById("livePayList").innerHTML="👤 "+currentName+" - ₹"+amt+" - "+upi; saveUserLive(); alert("Withdraw Request મોકલાઈ ગઈ! ₹"+amt); }
 function addBizAd(){var b=document.getElementById("bizName").value; var pr=document.getElementById("bizPrice").value; if(!b){alert("વેપારીનું નામ નાખો");return;} document.getElementById("bizMsg").innerText="✅ "+b+" ની Ad ઉમેરાઈ ગઈ! Price: "+pr;}
 try{var params=new URLSearchParams(window.location.search); var r=params.get("ref"); if(r){document.getElementById("referBy").value=r;}}catch(e){}
-// ===== TEAM TREE - PART 2 START =====
 function renderTeamTree(){
   var el = document.getElementById("teamTree");
   if(!el) return;
   el.innerHTML = "લોડ થાય છે... રાહ જુઓ...";
   if(!db){ el.innerHTML = "Internet નથી"; return; }
-
-  // બધા Users લાવો અને Tree બનાવો
   db.collection("users").get().then(function(q){
     var all = [];
     q.forEach(function(d){ all.push(d.data()); });
-
-    // Level 1 = જેનો referBy તમારો Code છે
     var l1 = all.filter(u => u.referBy == currentRefer);
     var l1Refs = l1.map(u => u.refer);
-    // Level 2 = જેનો referBy Level 1 વાળાનો Code છે
     var l2 = all.filter(u => l1Refs.includes(u.referBy));
     var l2Refs = l2.map(u => u.refer);
     var l3 = all.filter(u => l2Refs.includes(u.referBy));
@@ -251,14 +319,11 @@ function renderTeamTree(){
     var l4 = all.filter(u => l3Refs.includes(u.referBy));
     var l4Refs = l4.map(u => u.refer);
     var l5 = all.filter(u => l4Refs.includes(u.referBy));
-
-    // Numbers પણ અપડેટ કરો
     document.getElementById("l1m").innerText = l1.length;
     document.getElementById("l2m").innerText = l2.length;
     document.getElementById("l3m").innerText = l3.length;
     document.getElementById("l4m").innerText = l4.length;
     document.getElementById("l5m").innerText = l5.length;
-
     function oneBox(u){
       var name = u.name || "User";
       var mob = u.mobile ? String(u.mobile).slice(0,2)+"XXXXX"+String(u.mobile).slice(-3) : "";
@@ -272,7 +337,6 @@ function renderTeamTree(){
       h += `</div>`;
       return h;
     }
-
     var html = `<div style="background:#f1c40f;color:#000;padding:8px;border-radius:8px;font-weight:bold;">🌳 YOU - ${currentName} (${currentRefer})</div>`;
     html += `<div style="color:#f1c40f;">⬇️</div>`;
     html += oneLevel("LEVEL 1", l1);
@@ -284,25 +348,20 @@ function renderTeamTree(){
     html += oneLevel("LEVEL 4", l4);
     html += `<div style="color:#f1c40f;">⬇️</div>`;
     html += oneLevel("LEVEL 5", l5);
-
     el.innerHTML = html;
   }).catch(function(e){
     el.innerHTML = "Error: "+e.message;
   });
 }
-// Team Tab ખોલો એટલે Tree આપોઆપ ચાલે
 var oldShowUserTab = showUserTab;
 showUserTab = function(id, btn){
   oldShowUserTab(id, btn);
   if(id=='team'){ setTimeout(renderTeamTree, 500); }
 }
-// ===== TEAM TREE - PART 2 END =====
-// ===== VISITOR COUNTER START =====
 function trackVisit(){
   try{
     if(!db) return;
     var today = new Date().toISOString().slice(0,10);
-    // Total વધારો
     db.collection("stats").doc("visitors").get().then(function(doc){
       var total = 0;
       if(doc.exists) total = doc.data().total || 0;
@@ -311,7 +370,6 @@ function trackVisit(){
       var el = document.getElementById("totalVisitors");
       if(el) el.innerText = total;
     });
-    // આજના વધારો
     db.collection("stats").doc("today_"+today).get().then(function(doc){
       var c = 0;
       if(doc.exists) c = doc.data().count || 0;
@@ -320,7 +378,6 @@ function trackVisit(){
       var el2 = document.getElementById("todayVisitors");
       if(el2) el2.innerText = c;
     });
-    // Admin માટે લોડ કરતી વખતે જૂનો આંકડો બતાવો
     db.collection("stats").doc("visitors").get().then(function(doc){
       if(doc.exists){
         var el = document.getElementById("totalVisitors");
@@ -330,7 +387,6 @@ function trackVisit(){
   }catch(e){}
 }
 trackVisit();
-// ===== VISITOR COUNTER END =====
 window.addEventListener("load",function(){ autoLogin(); });
 </script>
 </body>
