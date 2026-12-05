@@ -1,10 +1,9 @@
-<a href="mybraintest.html" style="display:block;text-align:center;background:linear-gradient(90deg,#6A00FF,#FF2D55);color:#fff;padding:14px;border-radius:12px;font-weight:bold;text-decoration:none;margin-top:10px;font-size:18px;">ЁЯза My Brain Test - FREE Brain Test ЁЯСЖ<br><span style="font-size:13px;font-weight:normal;color:#FFE800;">ркЧрлБркЬрк░рк╛ркдрлА тАв рд╣рд┐рдиреНрджреА тАв English тАв ркзрлЛрк░ркг 5 ркерлА 10 тАв 20 ркорк┐ркирк┐ркЯ тАв 100% FREE</span></a>
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Brain Test - Gujarati Hindi English - Std 5 to 10</title>
+<title>My Brain Test - ગુજરાતી हिन्दी English - Std 5 to 10</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#F2F0FF;padding:12px;padding-bottom:40px;color:#000}
@@ -36,70 +35,68 @@ td,th{border:1px solid #ddd;padding:7px;text-align:center}th{background:#6A00FF;
 </head>
 <body>
 <div class="top">
-<div style="font-size:38px">ЁЯза</div>
 <h1>My Brain Test</h1>
-<p id="topSub">ркЧрлБркЬрк░рк╛ркдрлА тАв рд╣рд┐рдиреНрджреА тАв English | ркзрлЛрк░ркг 5 ркерлА 10 | 20 ркорк┐ркирк┐ркЯ | 40 рк╕рк╡рк╛рк▓ | 100% FREE</p>
-<p style="margin-top:6px;font-size:13px;">Rameshkumar Patel тАв 9904078804 тАв Ahmedabad</p>
+<p id="topSub">ગુજરાતી • हिन्दी • English | ધોરણ 5 થી 10 | 20 મિનિટ | 40 સવાલ | 100% FREE</p>
+<p style="margin-top:6px;font-size:13px;">Rameshkumar Patel • 9904078804 • Ahmedabad</p>
 </div>
 
 <div class="card" id="formCard">
-<h3 id="lblLangTitle">1. ркнрк╛рк╖рк╛ / рднрд╛рд╖рд╛ / Language рккрк╕ркВркж ркХрк░рлЛ</h3>
+<h3 id="lblLangTitle">1. ભાષા / भाषा / Language પસંદ કરો</h3>
 <div class="lang3">
-<button onclick="setLang('gu',this)" class="langBtn on">ркЧрлБркЬрк░рк╛ркдрлА</button>
-<button onclick="setLang('hi',this)" class="langBtn">рд╣рд┐рдиреНрджреА</button>
+<button onclick="setLang('gu',this)" class="langBtn on">ગુજરાતી</button>
+<button onclick="setLang('hi',this)" class="langBtn">हिन्दी</button>
 <button onclick="setLang('en',this)" class="langBtn">English</button>
 </div>
-
-<label id="lblName">рккрлВрк░рлБркВ ркирк╛рко *</label>
-<input id="fName" placeholder="ркжрк╛.ркд. рккрлНрк░рк┐ркпрк╛ рккркЯрлЗрк▓">
-<label id="lblPhone">WhatsApp ркиркВркмрк░ *</label>
+<label id="lblName">પૂરું નામ *</label>
+<input id="fName" placeholder="દા.ત. પ્રિયા પટેલ">
+<label id="lblPhone">WhatsApp નંબર *</label>
 <input id="fPhone" placeholder="9904078804" inputmode="numeric">
-<label id="lblSchool">рк╕рлНркХрлВрк▓ркирлБркВ ркирк╛рко *</label>
-<input id="fSchool" placeholder="рк╕рлНркХрлВрк▓ркирлБркВ ркирк╛рко">
-<label id="lblMedium">рк╕рлНркХрлВрк▓ркирлБркВ ркорк╛ркзрлНркпрко / Medium *</label>
+<label id="lblSchool">સ્કૂલનું નામ *</label>
+<input id="fSchool" placeholder="સ્કૂલનું નામ" value="જયેશ સ્કૂલ ઠક્કરનગર">
+<label id="lblMedium">સ્કૂલનું માધ્યમ / Medium *</label>
 <select id="fMedium">
-<option value="Gujarati Medium">Gujarati Medium - ркЧрлБркЬрк░рк╛ркдрлА ркорк╛ркзрлНркпрко</option>
-<option value="Hindi Medium">Hindi Medium - рд╣рд┐рдиреНрджреА рдорд╛рдзреНрдпрдо</option>
+<option value="Gujarati Medium">Gujarati Medium - ગુજરાતી માધ્યમ</option>
+<option value="Hindi Medium">Hindi Medium - हिन्दी माध्यम</option>
 <option value="English Medium">English Medium - English Medium</option>
 </select>
-<label id="lblStd">ркзрлЛрк░ркг / рдХрдХреНрд╖рд╛ / Class рккрк╕ркВркж ркХрк░рлЛ *</label>
+<label id="lblStd">ધોરણ / कक्षा / Class પસંદ કરો *</label>
 <div class="std6">
-<button onclick="setStd(5,this)" class="stdBtn">ркзрлЛрк░ркг 5</button>
-<button onclick="setStd(6,this)" class="stdBtn">ркзрлЛрк░ркг 6</button>
-<button onclick="setStd(7,this)" class="stdBtn">ркзрлЛрк░ркг 7</button>
-<button onclick="setStd(8,this)" class="stdBtn">ркзрлЛрк░ркг 8</button>
-<button onclick="setStd(9,this)" class="stdBtn">ркзрлЛрк░ркг 9</button>
-<button onclick="setStd(10,this)" class="stdBtn">ркзрлЛрк░ркг 10</button>
+<button onclick="setStd(5,this)" class="stdBtn">ધોરણ 5</button>
+<button onclick="setStd(6,this)" class="stdBtn">ધોરણ 6</button>
+<button onclick="setStd(7,this)" class="stdBtn">ધોરણ 7</button>
+<button onclick="setStd(8,this)" class="stdBtn">ધોરણ 8</button>
+<button onclick="setStd(9,this)" class="stdBtn">ધોરણ 9</button>
+<button onclick="setStd(10,this)" class="stdBtn">ધોરણ 10</button>
 </div>
 <div style="background:#FFF3CD;padding:10px;border-radius:9px;margin-top:12px;font-size:13px;line-height:1.5;">
-<b>ЁЯУМ ркирк┐ркпрко:</b> <span id="ruleTxt">ркХрлБрк▓ 40 рк╕рк╡рк╛рк▓ - 20 ркорк┐ркирк┐ркЯ. 20 ркорк┐ркирк┐ркЯ рккрлВрк░рлА ркерк╢рлЗ ркПркЯрк▓рлЗ Test ркЖрккрлЛркЖркк ркмркВркз ркеркИ ркЬрк╢рлЗ. рк╡ркЪрлНркЪрлЗ Back ркирк╣рлАркВ ркХрк░рк╡рлБркВ.</span>
+<b>📝 નિયમ:</b> <span id="ruleTxt">કુલ 40 સવાલ - 20 મિનિટ. 20 મિનિટ પૂરી થશે એટલે Test આપોઆપ બંધ થઈ જશે. વચ્ચે Back નહીં કરવું.</span>
 </div>
-<button class="bigbtn" onclick="startTest()" id="startBtn">тЮбя╕П Test рк╢рк░рлВ ркХрк░рлЛ - Start Test</button>
+<button class="bigbtn" onclick="startTest()" id="startBtn">➡️ Test શરૂ કરો - Start Test</button>
 </div>
 
 <div id="testArea" style="display:none;">
-<div class="timerbar"><span>тП░ <span id="timerLbl">ркмрк╛ркХрлА рк╕ркоркп</span></span><b id="timer">20:00</b><span id="qCountLbl">1 / 40</span></div>
+<div class="timerbar"><span>⏰ <span id="timerLbl">બાકી સમય</span></span><b id="timer">20:00</b><span id="qCountLbl">1 / 40</span></div>
 <div class="progress"><div id="bar"></div></div>
-<div class="card"><h3 id="secTitle">ркЧркгрк┐ркд</h3><div class="qbox"><b id="qText"></b><div id="opts"></div></div>
-<button class="bigbtn" onclick="nextQ()" id="nextBtn" style="background:#6A00FF;">ркЖркЧрк│ тЮбя╕П Next</button>
-<button onclick="submitTest()" style="width:100%;padding:11px;border:0;border-radius:10px;background:#fff;border:2px solid #FF2D55;color:#FF2D55;font-weight:bold;margin-top:8px;cursor:pointer;" id="finishBtn">тЬЕ Test рккрлВрк░рлЛ ркХрк░рлЛ - Finish</button>
+<div class="card"><h3 id="secTitle">ગણિત</h3><div class="qbox"><b id="qText"></b><div id="opts"></div></div>
+<button class="bigbtn" onclick="nextQ()" id="nextBtn" style="background:#6A00FF;">આગળ ➡️ Next</button>
+<button onclick="submitTest()" style="width:100%;padding:11px;border-radius:10px;background:#fff;border:2px solid #FF2D55;color:#FF2D55;font-weight:bold;margin-top:8px;cursor:pointer;" id="finishBtn">✅ Test પૂરો કરો - Finish</button>
 </div>
 </div>
 
 <div id="resultArea" style="display:none;"></div>
-<p class="small">┬й My Brain Test тАв Rameshkumar Patel тАв 9904078804<br>ркЖ Test рклркХрлНркд ркмрк╛рк│ркХркирлА рк╣рк╛рк▓ркирлА ркХрлНрк╖ркоркдрк╛ ркЬрк╛ркгрк╡рк╛ ркорк╛ркЯрлЗ ркЫрлЗ. рк╕рк╛рк░рлБркВ рккрк░рк┐ркгрк╛рко ркЬрлЛркИркдрлБркВ рк╣рлЛркп ркдрлЛ ркпрк╛ркжрк╢ркХрлНркдрк┐ркирлА ркЯрлНрк░рлЗркирк┐ркВркЧркерлА рк╕рлБркзрк╛рк░рлА рк╢ркХрк╛ркп ркЫрлЗ.</p>
+<p class="small">© My Brain Test • Rameshkumar Patel • 9904078804<br>આ Test ફક્ત બાળકની હાલની ક્ષમતા જાણવા માટે છે. સારું પરિણામ જોઈતું હોય તો યાદશક્તિની ટ્રેનિંગથી સુધારી શકાય છે.</p>
 
 <script>
 let LANG='gu', STD=0, QS=[], QI=0, SCORE=0, SEC=1200, TIMER=null, STU={};
 let T={
-gu:{name:'рккрлВрк░рлБркВ ркирк╛рко *',phone:'WhatsApp ркиркВркмрк░ *',school:'рк╕рлНркХрлВрк▓ркирлБркВ ркирк╛рко *',medium:'рк╕рлНркХрлВрк▓ркирлБркВ ркорк╛ркзрлНркпрко *',std:'ркзрлЛрк░ркг рккрк╕ркВркж ркХрк░рлЛ *',langTitle:'1. ркнрк╛рк╖рк╛ рккрк╕ркВркж ркХрк░рлЛ',rule:'ркХрлБрк▓ 40 рк╕рк╡рк╛рк▓ - 20 ркорк┐ркирк┐ркЯ. 20 ркорк┐ркирк┐ркЯ рккрлВрк░рлА ркерк╢рлЗ ркПркЯрк▓рлЗ Test ркЖрккрлЛркЖркк ркмркВркз ркеркИ ркЬрк╢рлЗ. рк╡ркЪрлНркЪрлЗ Back ркирк╣рлАркВ ркХрк░рк╡рлБркВ.',start:'тЮбя╕П Test рк╢рк░рлВ ркХрк░рлЛ',time:'ркмрк╛ркХрлА рк╕ркоркп',next:'ркЖркЧрк│ тЮбя╕П Next',finish:'тЬЕ Test рккрлВрк░рлЛ ркХрк░рлЛ',sec:['ркЧркгрк┐ркд','ркпрк╛ркжрк╢ркХрлНркдрк┐','ркдрк░рлНркХ - Logic','ркнрк╛рк╖рк╛']},
-hi:{name:'рдкреВрд░рд╛ рдирд╛рдо *',phone:'WhatsApp рдирдВрдмрд░ *',school:'рд╕реНрдХреВрд▓ рдХрд╛ рдирд╛рдо *',medium:'рд╕реНрдХреВрд▓ рдХрд╛ рдорд╛рдзреНрдпрдо *',std:'рдХрдХреНрд╖рд╛ рдЪреБрдиреЗрдВ *',langTitle:'1. рднрд╛рд╖рд╛ рдЪреБрдиреЗрдВ',rule:'рдХреБрд▓ 40 рд╕рд╡рд╛рд▓ - 20 рдорд┐рдирдЯ. 20 рдорд┐рдирдЯ рдкреВрд░реЗ рд╣реЛрддреЗ рд╣реА Test рдЕрдкрдиреЗ рдЖрдк рдмрдВрдж рд╣реЛ рдЬрд╛рдПрдЧрд╛. рдмреАрдЪ рдореЗрдВ Back рдирд╣реАрдВ рдХрд░рдирд╛.',start:'тЮбя╕П Test рд╢реБрд░реВ рдХрд░реЗрдВ',time:'рдмрдЪрд╛ рд╕рдордп',next:'рдЖрдЧреЗ тЮбя╕П Next',finish:'тЬЕ Test рдЦрддреНрдо рдХрд░реЗрдВ',sec:['рдЧрдгрд┐рдд','рдпрд╛рджрд╢рдХреНрддрд┐','рддрд░реНрдХ - Logic','рднрд╛рд╖рд╛']},
-en:{name:'Full Name *',phone:'WhatsApp Number *',school:'School Name *',medium:'School Medium *',std:'Select Class *',langTitle:'1. Select Language',rule:'Total 40 Questions - 20 Minutes. Test will auto-submit after 20 minutes. Do not press Back in between.',start:'тЮбя╕П Start Test',time:'Time Left',next:'Next тЮбя╕П',finish:'тЬЕ Finish Test',sec:['Maths','Memory','Logic','Language']}
+gu:{name:'પૂરું નામ *',phone:'WhatsApp નંબર *',school:'સ્કૂલનું નામ *',medium:'સ્કૂલનું માધ્યમ *',std:'ધોરણ પસંદ કરો *',langTitle:'1. ભાષા પસંદ કરો',rule:'કુલ 40 સવાલ - 20 મિનિટ. 20 મિનિટ પૂરી થશે એટલે Test આપોઆપ બંધ થઈ જશે. વચ્ચે Back નહીં કરવું.',start:'➡️ Test શરૂ કરો',time:'બાકી સમય',next:'આગળ ➡️ Next',finish:'✅ Test પૂરો કરો',sec:['ગણિત','યાદશક્તિ','તર્ક - Logic','ભાષા']},
+hi:{name:'पूरा नाम *',phone:'WhatsApp नंबर *',school:'स्कूल का नाम *',medium:'स्कूल का माध्यम *',std:'कक्षा चुनें *',langTitle:'1. भाषा चुनें',rule:'कुल 40 सवाल - 20 मिनट. 20 मिनट पूरे होते ही Test अपने आप बंद हो जाएगा. बीच में Back नहीं करना.',start:'➡️ Test शुरू करें',time:'बचा समय',next:'आगे ➡️ Next',finish:'✅ Test खत्म करें',sec:['गणित','यादशक्ति','तर्क - Logic','भाषा']},
+en:{name:'Full Name *',phone:'WhatsApp Number *',school:'School Name *',medium:'School Medium *',std:'Select Class *',langTitle:'1. Select Language',rule:'Total 40 Questions - 20 Minutes. Test will auto-submit after 20 minutes. Do not press Back in between.',start:'➡️ Start Test',time:'Time Left',next:'Next ➡️',finish:'✅ Finish Test',sec:['Maths','Memory','Logic','Language']}
 };
 function setLang(l,el){LANG=l;document.querySelectorAll('.langBtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');let t=T[l];document.getElementById('lblName').innerText=t.name;document.getElementById('lblPhone').innerText=t.phone;document.getElementById('lblSchool').innerText=t.school;document.getElementById('lblMedium').innerText=t.medium;document.getElementById('lblStd').innerText=t.std;document.getElementById('lblLangTitle').innerText=t.langTitle;document.getElementById('ruleTxt').innerText=t.rule;document.getElementById('startBtn').innerText=t.start;document.getElementById('timerLbl').innerText=t.time;document.getElementById('nextBtn').innerText=t.next;document.getElementById('finishBtn').innerText=t.finish;
-if(l=='gu'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='ркзрлЛрк░ркг '+(i+5));document.getElementById('topSub').innerText='ркЧрлБркЬрк░рк╛ркдрлА тАв рд╣рд┐рдиреНрджреА тАв English | ркзрлЛрк░ркг 5 ркерлА 10 | 20 ркорк┐ркирк┐ркЯ | 40 рк╕рк╡рк╛рк▓ | 100% FREE';}
-if(l=='hi'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='рдХрдХреНрд╖рд╛ '+(i+5));document.getElementById('topSub').innerText='рдЧреБрдЬрд░рд╛рддреА тАв рд╣рд┐рдиреНрджреА тАв English | рдХрдХреНрд╖рд╛ 5 рд╕реЗ 10 | 20 рдорд┐рдирдЯ | 40 рд╕рд╡рд╛рд▓ | 100% FREE';}
-if(l=='en'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='Class '+(i+5));document.getElementById('topSub').innerText='Gujarati тАв Hindi тАв English | Class 5 to 10 | 20 Minutes | 40 Questions | 100% FREE';}
+if(l=='gu'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='ધોરણ '+(i+5));document.getElementById('topSub').innerText='ગુજરાતી • हिन्दी • English | ધોરણ 5 થી 10 | 20 મિનિટ | 40 સવાલ | 100% FREE';}
+if(l=='hi'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='कक्षा '+(i+5));document.getElementById('topSub').innerText='गुजराती • हिन्दी • English | कक्षा 5 से 10 | 20 मिनट | 40 सवाल | 100% FREE';}
+if(l=='en'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='Class '+(i+5));document.getElementById('topSub').innerText='Gujarati • Hindi • English | Class 5 to 10 | 20 Minutes | 40 Questions | 100% FREE';}
 }
 function setStd(s,el){STD=s;document.querySelectorAll('.stdBtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
 function mkQs(){
@@ -107,16 +104,16 @@ QS=[];let base=(STD-4)*10;
 for(let i=1;i<=40;i++){
 let sec=i<=12?0:i<=22?1:i<=32?2:3;let q='',opts=[];
 if(sec==0){let a=base+i,b=3+i;if(i%3==0){q=a+' x '+b+' = ?';let c=a*b;opts=[c,c+10,c-10,c+5];}else{q=a+' + '+(b*2)+' = ?';let c=a+b*2;opts=[c,c+2,c-2,c+10];}}
-else if(sec==1){let n=100+base+i;q=(LANG=='gu'?'ркЖ ркиркВркмрк░ ркпрк╛ркж рк░рк╛ркЦрлЛ: ':'')+(LANG=='hi'?'рдпрд╣ рдирдВрдмрд░ рдпрд╛рдж рд░рдЦреЗрдВ: ':'')+(LANG=='en'?'Remember this number: ':'')+n+' тЖТ '+n+' рк╢рлБркВ рк╣ркдрлБркВ? / рдХреНрдпрд╛ рдерд╛? / What was it?';opts=[n,n+1,n+10,n-1];}
-else if(sec==2){let a=i+STD;q=(LANG=='gu'?'рк╢рлНрк░рлЗркгрлА: ':'')+(LANG=='hi'?'рд╢реНрд░реЗрдгреА: ':'')+(LANG=='en'?'Series: ':'')+a+', '+(a+2)+', '+(a+4)+', ?';opts=[a+6,a+5,a+7,a+4];}
-else{let w=LANG=='gu'?['рк╕рлВрк░ркЬ','ркЪркВркжрлНрк░','ркдрк╛рк░рлЛ','рккрк╛ркгрлА'][i%4]:LANG=='hi'?['рд╕реВрд░рдЬ','рдЪрд╛рдБрдж','рддрд╛рд░рд╛','рдкрд╛рдиреА'][i%4]:['Sun','Moon','Star','Water'][i%4];q=(LANG=='gu'?'рк╡рк┐рк░рлБркжрлНркз рк╢ркмрлНркж: ':'')+(LANG=='hi'?'рд╡рд┐рд▓реЛрдо рд╢рдмреНрдж: ':'')+(LANG=='en'?'Opposite of ':'')+w;opts=LANG=='gu'?['рк░рк╛ркд','ркжрк┐рк╡рк╕','рк╕рк╡рк╛рк░','рк╕рк╛ркВркЬ']:LANG=='hi'?['рд░рд╛рдд','рджрд┐рди','рд╕реБрдмрд╣','рд╢рд╛рдо']:['Night','Day','Morning','Evening'];}
+else if(sec==1){let n=100+base+i;q=(LANG=='gu'?'આ નંબર યાદ રાખો: ':LANG=='hi'?'यह नंबर याद रखें: ':'Remember this number: ')+n+' -> '+(LANG=='gu'?'શું હતું?':LANG=='hi'?'क्या था?':'What was it?');opts=[n,n+1,n+10,n-1];}
+else if(sec==2){let a=i+STD;q=(LANG=='gu'?'શ્રેણી: ':LANG=='hi'?'श्रेणी: ':'Series: ')+a+', '+(a+2)+', '+(a+4)+', ?';opts=[a+6,a+5,a+7,a+4];}
+else{let w=LANG=='gu'?['સૂરજ','ચંદ્ર','તારો','પાણી'][i%4]:LANG=='hi'?['सूरज','चाँद','तारा','पानी'][i%4]:['Sun','Moon','Star','Water'][i%4];q=(LANG=='gu'?'વિરુદ્ધ શબ્દ: ':LANG=='hi'?'विलोम शब्द: ':'Opposite of: ')+w;opts=LANG=='gu'?['રાત','દિવસ','સવાર','સાંજ']:LANG=='hi'?['रात','दिन','सुबह','शाम']:['Night','Day','Morning','Evening'];}
 let cor=opts[0];opts=[...opts].sort(()=>Math.random()-.5);QS.push({q,opts,ans:opts.indexOf(cor),sec});
 }
 }
 function startTest(){
 let n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim(),s=document.getElementById('fSchool').value.trim();
-if(!n||!p||!s){alert(LANG=='gu'?'ркирк╛рко, ркиркВркмрк░ ркЕркирлЗ рк╕рлНркХрлВрк▓ ркдрлНрк░ркгрлЗркп ркнрк░рлЛ':LANG=='hi'?'рдирд╛рдо, рдирдВрдмрд░ рдФрд░ рд╕реНрдХреВрд▓ рддреАрдиреЛрдВ рднрд░реЗрдВ':'Fill Name, Number and School');return;}
-if(!STD){alert(LANG=='gu'?'ркзрлЛрк░ркг рккрк╕ркВркж ркХрк░рлЛ':LANG=='hi'?'рдХрдХреНрд╖рд╛ рдЪреБрдиреЗрдВ':'Select Class');return;}
+if(!n||!p||!s){alert(LANG=='gu'?'નામ, નંબર અને સ્કૂલ ત્રણેય ભરો':LANG=='hi'?'नाम, नंबर और स्कूल तीनों भरें':'Fill Name, Number and School');return;}
+if(!STD){alert(LANG=='gu'?'ધોરણ પસંદ કરો':LANG=='hi'?'कक्षा चुनें':'Select Class');return;}
 STU={name:n,phone:p,school:s,medium:document.getElementById('fMedium').value,std:STD,lang:LANG,id:'MBT-'+STD+'-2026-'+Math.floor(1000+Math.random()*9000)};
 mkQs();QI=0;SCORE=0;SEC=1200;
 document.getElementById('formCard').style.display='none';
@@ -125,23 +122,21 @@ showQ();
 clearInterval(TIMER);TIMER=setInterval(()=>{SEC--;let m=Math.floor(SEC/60),ss=SEC%60;let el=document.getElementById('timer');el.innerText=String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');if(SEC<=120)el.style.color='#FF3D00';if(SEC<=0){clearInterval(TIMER);submitTest();}},1000);
 }
 let sel=-1;
-function showQ(){let q=QS[QI];document.getElementById('qCountLbl').innerText=(QI+1)+' / 40';document.getElementById('bar').style.width=((QI)/40*100)+'%';document.getElementById('secTitle').innerText=T[LANG].sec[q.sec]+' тАв '+(LANG=='gu'?'ркнрк╛ркЧ':LANG=='hi'?'рднрд╛рдЧ':'Part')+' '+(q.sec+1);document.getElementById('qText').innerText=q.q;sel=-1;let h='';q.opts.forEach((o,i)=>{h+='<label class="opt" id="o'+i+'" onclick="pickOpt('+i+')"><input type="radio" name="opt"> '+o+'</label>'});document.getElementById('opts').innerHTML=h;window.scrollTo(0,0);}
+function showQ(){let q=QS[QI];document.getElementById('qCountLbl').innerText=(QI+1)+' / 40';document.getElementById('bar').style.width=((QI)/40*100)+'%';document.getElementById('secTitle').innerText=T[LANG].sec[q.sec]+' • '+(LANG=='gu'?'ભાગ':LANG=='hi'?'भाग':'Part')+' '+(q.sec+1);document.getElementById('qText').innerText=q.q;sel=-1;let h='';q.opts.forEach((o,i)=>{h+='<label class="opt" onclick="pickOpt('+i+')"><input type="radio" name="opt"> '+o+'</label>'});document.getElementById('opts').innerHTML=h;window.scrollTo(0,0);}
 function pickOpt(i){sel=i;document.querySelectorAll('.opt').forEach((o,idx)=>o.classList.toggle('sel',idx==i));}
-function nextQ(){if(sel==-1){alert(LANG=='gu'?'ркПркХ ркЬрк╡рк╛ркм рккрк╕ркВркж ркХрк░рлЛ':LANG=='hi'?'рдПрдХ рдЬрд╡рд╛рдм рдЪреБрдиреЗрдВ':'Select one answer');return;}if(sel==QS[QI].ans)SCORE++;QI++;if(QI<40)showQ();else submitTest();}
+function nextQ(){if(sel==-1){alert(LANG=='gu'?'એક જવાબ પસંદ કરો':LANG=='hi'?'एक जवाब चुनें':'Select one answer');return;}if(sel==QS[QI].ans)SCORE++;QI++;if(QI<40)showQ();else submitTest();}
 function submitTest(){
 clearInterval(TIMER);
 let per=Math.round(SCORE/40*100);
-let grade=per>=85?'ЁЯМЯ Excellent - Super Brain!':per>=65?'ЁЯСН Very Good':per>=45?'ЁЯЩВ Good - ркерлЛркбрлА ркорк╣рлЗркиркд ркЬрлЛркИркП':'ЁЯТк ркорк╣рлЗркиркд ркХрк░рк╢рлЛ ркдрлЛ Super ркеркИ ркЬрк╢рлЛ';
-let secs=[0,0,0,0],tot=[12,10,10,8];
-QS.forEach((q,idx)=>{if(idx<40){tot[q.sec]=tot[q.sec]||0;}});
+let grade=per>=85?'Excellent - Super Brain!':per>=65?'Very Good':per>=45?'Good - થોડી મહેનત જોઈએ':'મહેનત કરશો તો Super થઈ જશો';
 let catTxt='';
 T[LANG].sec.forEach((s,i)=>{catTxt+='<tr><td>'+s+'</td><td>'+(i==0?'12':i==1?'10':i==2?'10':'8')+'</td></tr>'});
 document.getElementById('testArea').style.display='none';
 let r=document.getElementById('resultArea');r.style.display='block';
-r.innerHTML='<div class="result"><div style="font-size:40px">ЁЯПЖ</div><h2>My Brain Test - Report</h2><p>ID: <b>'+STU.id+'</b> | '+STU.name+' | '+(LANG=='gu'?'ркзрлЛрк░ркг ':LANG=='hi'?'рдХрдХреНрд╖рд╛ ':'Class ')+STU.std+' | '+STU.school+'</p><p style="font-size:12px;color:#666;">'+STU.medium+' тАв '+(LANG=='gu'?'ркнрк╛рк╖рк╛: ркЧрлБркЬрк░рк╛ркдрлА':LANG=='hi'?'рднрд╛рд╖рд╛: рд╣рд┐рдиреНрджреА':'Language: English')+'</p><h1 style="font-size:38px;color:#6A00FF;margin:8px 0;">'+SCORE+' / 40 ('+per+'%)</h1><p style="font-weight:bold;">'+grade+'</p><table><tr><th>рк╡рк┐ркнрк╛ркЧ / Section</th><th>рк╕рк╡рк╛рк▓</th></tr>'+catTxt+'</table><p style="background:#fff;padding:10px;border-radius:8px;margin-top:10px;text-align:left;font-size:14px;"><b>ЁЯТб рк╕рк▓рк╛рк╣ - Rameshkumar Patel:</b><br>'+(per>=65?'ркдркорк╛рк░рлБркВ ркмрк╛рк│ркХ ркдрлЗркЬ ркЫрлЗ. ркпрк╛ркжрк╢ркХрлНркдрк┐ркирлА ркЯрлНрк░рлЗркирк┐ркВркЧркерлА ркП Topper ркмркирлА рк╢ркХрлЗ ркЫрлЗ.':'ркЪрк┐ркВркдрк╛ рки ркХрк░рлЛ. рк░рлЛркЬ 20 ркорк┐ркирк┐ркЯркирлА ркпрлЛркЧрлНркп ркЯрлНрк░рлЗркирк┐ркВркЧркерлА ркпрк╛ркжрк╢ркХрлНркдрк┐ ркЕркирлЗ ркЧркгрк┐ркд ркмркВркирлЗ ркЭркбрккркерлА рк╕рлБркзрк░рлЗ ркЫрлЗ.')+'<br><br>ЁЯУЮ <b>9904078804</b> рккрк░ Call / WhatsApp ркХрк░рлЛ - FREE ркорк╛рк░рлНркЧркжрк░рлНрк╢рки ркорк│рк╢рлЗ.</p><button class="bigbtn" onclick="sendWA()" style="background:#25D366;">ЁЯУ▓ WhatsApp рккрк░ рк░рк┐рккрлЛрк░рлНркЯ ркорлЛркХрк▓рлЛ</button><button class="bigbtn" onclick="location.reload()" style="background:#333;">ЁЯФД рклрк░рлА Test ркЖрккрлЛ</button></div>';
+r.innerHTML='<div class="result"><h2>My Brain Test - Report</h2><p>ID: <b>'+STU.id+'</b> | '+STU.name+' | '+(LANG=='gu'?'ધોરણ ':LANG=='hi'?'कक्षा ':'Class ')+STU.std+' | '+STU.school+'</p><p style="font-size:12px;color:#666;">'+STU.medium+' • '+(LANG=='gu'?'ભાષા: ગુજરાતી':LANG=='hi'?'भाषा: हिन्दी':'Language: English')+'</p><h1 style="font-size:38px;color:#6A00FF;margin:8px 0;">'+SCORE+' / 40 ('+per+'%)</h1><p style="font-weight:bold;">'+grade+'</p><table><tr><th>વિભાગ / Section</th><th>સવાલ</th></tr>'+catTxt+'</table><p style="background:#fff;padding:10px;border-radius:8px;margin-top:10px;text-align:left;font-size:14px;"><b>સલાહ - Rameshkumar Patel:</b><br>'+(per>=65?'તમારું બાળક તેજ છે. યાદશક્તિની ટ્રેનિંગથી એ Topper બની શકશે.':'ચિંતા ન કરો. રોજ 20 મિનિટની ટ્રેનિંગથી યાદશક્તિ અને ગણિત બંને ઝડપથી સુધરે છે.')+'<br><br>📞 <b>9904078804</b> પર Call / WhatsApp કરો - FREE માર્ગદર્શન મળશે.</p><button class="bigbtn" onclick="sendWA()" style="background:#25D366;">WhatsApp પર રિપોર્ટ મોકલો</button><button class="bigbtn" onclick="location.reload()" style="background:#333;">ફરી Test આપો</button></div>';
 window.scrollTo(0,0);
 }
-function sendWA(){let txt='*My Brain Test - Report*%0A%0A*ID:* '+STU.id+'%0A*Name:* '+STU.name+'%0A*Class:* '+STU.std+'%0A*School:* '+STU.school+'%0A*Medium:* '+STU.medium+'%0A*Score:* '+SCORE+'/40 ('+Math.round(SCORE/40*100)+'%)%0A%0A*Advice:* Rameshkumar Patel - 9904078804';window.open('https://wa.me/91'+STU.phone+'?text='+txt,'_blank');}
+function sendWA(){let txt='*My Brain Test - Report*%0A%0A*ID:* '+STU.id+'%0A*Name:* '+STU.name+'%0A*Class:* '+STU.std+'%0A*School:* '+STU.school+'%0A*Medium:* '+STU.medium+'%0A*Score:* '+SCORE+'/40 ('+Math.round(SCORE/40*100)+'%)';window.open('https://wa.me/91'+STU.phone+'?text='+txt,'_blank');}
 </script>
 </body>
 </html>
