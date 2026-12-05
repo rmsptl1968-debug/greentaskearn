@@ -392,10 +392,96 @@ trackVisit();
 window.addEventListener("load",function(){ autoLogin(); });
 </script>
 <script>
-// TEAM FIX - Jayesh -> Akshay -> Naveen
+// ===== PERMANENT TEAM FIX - Rameshkumar Sir - Jayesh -> Akshay -> Naveen =====
 const TEAM_PARENT_FIX = {
   "GTE-9741-AK": "GTE-7050-JA",
   "GTE-9422-NA": "GTE-9741-AK"
+};
+var currentReferBy = localStorage.getItem("myParentCode") || "";
+
+// 1. URL માંથી ref પકડો અને યાદ રાખો - આગળથી દરેક માટે
+try{
+  var _p = new URLSearchParams(window.location.search);
+  var _r = _p.get("ref");
+  if(_r){
+    currentReferBy = _r.trim();
+    localStorage.setItem("myParentCode", currentReferBy);
+    var _rb = document.getElementById("referBy");
+    if(_rb) _rb.value = currentReferBy;
+  }
+}catch(e){}
+
+// 2. જૂના saveUserLive ને નવા વાળાથી બદલો - referBy હવે Firebase માં Save થશે
+var _oldSaveUserLive = saveUserLive;
+saveUserLive = function(){
+  try{
+    // જો મારો પોતાનો Code FIX લિસ્ટમાં હોય તો એનો Parent લો
+    if(!currentReferBy && TEAM_PARENT_FIX[currentRefer]){
+      currentReferBy = TEAM_PARENT_FIX[currentRefer];
+    }
+    // પોતાનો Code પોતાનો Parent ન બને
+    if(currentReferBy === currentRefer) currentReferBy = "";
+    if(currentReferBy) localStorage.setItem("myParentCode", currentReferBy);
+    // Firebase માં referBy સાથે Save કરો
+    if(db && currentMobile){
+      db.collection("users").doc(currentMobile).set({
+        name: currentName,
+        mobile: currentMobile,
+        refer: currentRefer,
+        referBy: currentReferBy,
+        earn: earn,
+        tasks: done,
+        pinActive: pinActive,
+        bonusUnlocked: bonusUnlocked,
+        refCount: refCount,
+        time: new Date().toISOString()
+      },{merge:true}).catch(function(e){});
+    }
+    // localStorage માં પણ referBy Save કરો
+    try{
+      var _u = JSON.parse(localStorage.getItem("user_"+currentMobile)||"{}");
+      _u.referBy = currentReferBy;
+      localStorage.setItem("user_"+currentMobile, JSON.stringify(_u));
+    }catch(e){}
+  }catch(e){}
+  return _oldSaveUserLive();
+};
+
+// 3. Login વખતે જૂના User નો referBy પણ Fix કરો - Akshay / Naveen માટે
+var _oldDoLogin = doLogin;
+doLogin = function(){
+  try{
+    var _rbVal = document.getElementById("referBy").value.trim();
+    if(_rbVal) currentReferBy = _rbVal;
+  }catch(e){}
+  var _res = _oldDoLogin();
+  // Login પછી 1 સેકન્ડમાં Firebase માં referBy Fix કરો
+  setTimeout(function(){
+    try{
+      if(!currentReferBy && TEAM_PARENT_FIX[currentRefer]){
+        currentReferBy = TEAM_PARENT_FIX[currentRefer];
+      }
+      if(currentReferBy && currentReferBy !== currentRefer){
+        saveUserLive();
+      }
+    }catch(e){}
+  }, 1000);
+  return _res;
+};
+
+// 4. AutoLogin વખતે પણ Fix કરો - જેથી Logout-Login વગર પણ જોડાઈ જાય
+var _oldAutoLogin = autoLogin;
+autoLogin = function(){
+  var _res = _oldAutoLogin();
+  setTimeout(function(){
+    try{
+      if(currentRefer && !currentReferBy && TEAM_PARENT_FIX[currentRefer]){
+        currentReferBy = TEAM_PARENT_FIX[currentRefer];
+        saveUserLive();
+      }
+    }catch(e){}
+  }, 1500);
+  return _res;
 };
 </script>
 </body>
