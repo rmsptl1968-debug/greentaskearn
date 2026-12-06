@@ -75,58 +75,31 @@ td,th{border:1px solid #444;padding:6px;text-align:center}th{background:#145a1e}
 </head>
 <body>
 <div class="header"><h1>🌿 Green <span>Task Earn</span></h1><p>જે આવશે.. શરુ કરશે.. એ કમાશે..</p><p>રોજેરોજ Ad જુવો.. Ad આપો અને Reward મેળવો</p><p class="live">● LIVE - Ahmedabad Team - Rameshkumar Patel</p>
-<!-- MY JOIN SAFETY BOX -->
-<div id="my-join-box" style="background:#e8f5e9;border:2px solid #00C853;border-radius:12px;padding:15px;margin:10px;text-align:center;">
-  <h3>👋 પહેલા FREE Join કરો</h3>
-  <p>Join કર્યા પછી જ BrainTest અને Talent Test ખુલશે</p>
-  <input id="joinName" type="text" placeholder="તમારું નામ લખો" style="width:90%;padding:10px;margin:5px;border-radius:8px;border:1px solid #ccc;">
-  <input id="joinMobile" type="tel" placeholder="મોબાઈલ નંબર" style="width:90%;padding:10px;margin:5px;border-radius:8px;border:1px solid #ccc;">
-  <br>
-  <button onclick="myJoinNow()" style="background:#00C853;color:#fff;padding:12px 25px;border:none;border-radius:8px;font-size:16px;font-weight:bold;">✅ Join કરીને Test Unlock કરો</button>
-  <p id="joinDoneMsg" style="color:green;font-weight:bold;display:none;">✅ તમે Join થઈ ગયા છો, હવે Test કરી શકો છો!</p>
-</div>
+<!-- MY COMPANY JOIN BOX -->
+<div id="my-join-box" style="background:#e8f5e9; border:2px solid #2e7d32; border-radius:12px; padding:16px; margin:16px 0; text-align:center;">
+  <h3 style="margin:0 0 8px;">🌿 Green Task Earn - Join</h3>
+  <p style="margin:0 0 10px; font-size:14px;">ID બનાવો | વાલીની ID ફરજિયાત છે</p>
 
-<script>
-function myJoinNow(){
-  let n = document.getElementById('joinName').value.trim();
-  let m = document.getElementById('joinMobile').value.trim();
-  if(n.length < 3){ alert("નામ લખો Sir"); return; }
-  if(m.length < 10){ alert("સાચો મોબાઈલ નંબર લખો"); return; }
-  localStorage.setItem('myJoined','yes');
-  localStorage.setItem('myName', n);
-  localStorage.setItem('myMobile', m);
-  document.getElementById('joinDoneMsg').style.display='block';
-  alert("🎉 ધન્યવાદ "+n+"! હવે તમે Test કરી શકો છો.");
-}
+  <div id="join-form">
+    <input id="joinName" type="text" placeholder="તમારું નામ" style="width:90%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ccc;"><br>
+    <input id="joinMobile" type="tel" placeholder="મોબાઈલ નંબર (10 આંકડા)" style="width:90%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ccc;"><br>
+    <input id="joinSponsor" type="text" placeholder="વાલીની ID - જેમ કે GT-001" style="width:90%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ccc;"><br>
+    <button onclick="myCreateID()" style="width:92%; padding:12px; background:#2e7d32; color:#fff; border:none; border-radius:8px; font-size:16px; font-weight:bold;">🆔 મારી ID બનાવો</button>
+    <p style="font-size:12px; color:#555;">વાલીની ID વગર ID નહીં બને.</p>
+  </div>
 
-// Test ખોલતા પહેલા આ Check કરશે
-function checkJoinFirst(testName){
-  if(localStorage.getItem('myJoined') !== 'yes'){
-    alert("⚠️ પહેલા ઉપર Join કરો Sir!\nJoin કર્યા વગર Test નહીં મળે.");
-    document.getElementById('my-join-box').scrollIntoView({behavior:'smooth'});
-    return false;
-  }
-  // અહીંયા તમારો જૂનો Test ખોલવાનો Code આવશે
-  alert("Test ખુલે છે: " + testName);
-  return true;
-}
-function goToTest(page){
-  if(localStorage.getItem('myJoined') !== 'yes'){
-    alert("⚠️ પહેલા ઉપર Join કરો Sir!");
-    document.getElementById('my-join-box').scrollIntoView({behavior:'smooth'});
-    return false;
-  }
-  window.location.href = page;
-  return true;
-}
-// પેજ ખુલે ત્યારે જો પહેલેથી Join હોય તો બતાવી દે
-window.addEventListener('load', function(){
-  if(localStorage.getItem('myJoined') === 'yes'){
-    let msg = document.getElementById('joinDoneMsg');
-    if(msg) msg.style.display='block';
-  }
-});
-</script>
+  <div id="activate-box" style="display:none;">
+    <p style="font-size:15px;">🎉 તમારી ID બની ગઈ!</p>
+    <h2 id="myNewID" style="margin:5px 0; color:#1b5e20;">GT-0000</h2>
+    <p id="mySponsorShow" style="font-size:14px;"></p>
+    <p style="font-size:13px;">હવે FREE ACTIVATE દબાવો, પછી જ Test ખુલશે.</p>
+    <button onclick="myActivate()" style="width:92%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-size:16px; font-weight:bold;">✅ FREE ACTIVATE કરો</button>
+  </div>
+
+  <div id="joined-show" style="display:none;">
+    <p style="font-size:15px; color:#2e7d32; font-weight:bold;">✅ તમે Activated છો</p>
+    <p id="joinedIDShow"></p>
+  </div>
 </div><!-- MY BRAIN TEST BUTTON -->
 <a href="javascript:void(0)" onclick="return goToTest('mybraintest.html')" style="display:block;text-align:center;background:linear-gradient(90deg,#6A00FF,#FF2D55);color:#fff;padding:16px;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:12px;font-size:19px;line-height:1.4;">🧠 My Brain Test - FREE Test આપો 👆<br><span style="font-size:13px;font-weight:normal;color:#FFE800;">ગુજરાતી • हिन्दी • English • ધોરણ 5 થી 10 • 40 સવાલ • 20 મિનિટ • 100% FREE<br>Jayesh School Thakkarnagar માટે ખાસ</span></a>
 <!-- BUTTON END -->
@@ -572,5 +545,52 @@ autoLogin = function(){
   return _res;
 };
 </script>
+function myCreateID(){
+  var name = document.getElementById('joinName').value.trim();
+  var mobile = document.getElementById('joinMobile').value.trim();
+  var sponsor = document.getElementById('joinSponsor').value.trim().toUpperCase();
+  if(name.length < 2){ alert("નામ નાખો Sir!"); return; }
+  if(mobile.length !== 10){ alert("10 આંકડાનો મોબાઈલ નાખો!"); return; }
+  if(sponsor === ""){ alert("⚠️ વાલીની ID ફરજિયાત છે!"); return; }
+  var num = Math.floor(1000 + Math.random() * 9000);
+  var newID = "GT-" + num;
+  localStorage.setItem('myTempID', newID);
+  localStorage.setItem('myTempSponsor', sponsor);
+  localStorage.setItem('myTempName', name);
+  localStorage.setItem('myTempMobile', mobile);
+  document.getElementById('join-form').style.display = 'none';
+  document.getElementById('activate-box').style.display = 'block';
+  document.getElementById('myNewID').innerText = newID;
+  document.getElementById('mySponsorShow').innerText = "તમારા વાલીની ID: " + sponsor;
+}
+function myActivate(){
+  var newID = localStorage.getItem('myTempID');
+  var sponsor = localStorage.getItem('myTempSponsor');
+  localStorage.setItem('myJoined', 'yes');
+  localStorage.setItem('myID', newID);
+  localStorage.setItem('mySponsor', sponsor);
+  localStorage.setItem('myActivated', 'yes');
+  document.getElementById('activate-box').style.display = 'none';
+  document.getElementById('joined-show').style.display = 'block';
+  document.getElementById('joinedIDShow').innerText = "તમારી ID: " + newID + " | વાલી: " + sponsor;
+  alert("🎉 FREE ACTIVATE થઈ ગયું! તમારી ID: " + newID);
+}
+function goToTest(page){
+  if(localStorage.getItem('myActivated') !== 'yes'){
+    alert("⚠️ પહેલા ID બનાવીને FREE ACTIVATE કરો!");
+    document.getElementById('my-join-box').scrollIntoView({behavior:'smooth'});
+    return false;
+  }
+  window.location.href = page;
+  return true;
+}
+window.addEventListener('load', function(){
+  if(localStorage.getItem('myActivated') === 'yes'){
+    document.getElementById('join-form').style.display = 'none';
+    document.getElementById('activate-box').style.display = 'none';
+    document.getElementById('joined-show').style.display = 'block';
+    document.getElementById('joinedIDShow').innerText = "તમારી ID: " + localStorage.getItem('myID') + " | વાલી: " + localStorage.getItem('mySponsor');
+  }
+});
 </body>
 </html>
