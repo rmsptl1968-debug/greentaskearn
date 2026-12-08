@@ -36,7 +36,7 @@ td,th{border:1px solid #ddd;padding:7px;text-align:center}th{background:#6A00FF;
 <body>
 <div class="top">
 <h1>My Brain Test</h1>
-<p id="topSub">ગુજરાતી • हिन्दी • English | ધોરણ 5 થી 10 | 20 મિનિટ | 40 સવાલ | 100% FREE</p>
+<p id="topSub">ગુજરાતી • हिन्दी • English | ધોરણ 5 થી 10 | 10 મિનિટ | 40 સવાલ | 100% FREE</p>
 <p style="margin-top:6px;font-size:13px;">Rameshkumar Patel • 9904078804 • Ahmedabad</p>
 </div>
 
@@ -69,13 +69,13 @@ td,th{border:1px solid #ddd;padding:7px;text-align:center}th{background:#6A00FF;
 <button onclick="setStd(10,this)" class="stdBtn">ધોરણ 10</button>
 </div>
 <div style="background:#FFF3CD;padding:10px;border-radius:9px;margin-top:12px;font-size:13px;line-height:1.5;">
-<b>📝 નિયમ:</b> <span id="ruleTxt">કુલ 40 સવાલ - 20 મિનિટ. 20 મિનિટ પૂરી થશે એટલે Test આપોઆપ બંધ થઈ જશે. વચ્ચે Back નહીં કરવું.</span>
+<b>📝 નિયમ:</b> <span id="ruleTxt">કુલ 40 સવાલ - 10 મિનિટ. 10 મિનિટ પૂરી થશે એટલે Test આપોઆપ બંધ થઈ જશે. વચ્ચે Back નહીં કરવું.</span>
 </div>
 <button class="bigbtn" onclick="startTest()" id="startBtn">➡️ Test શરૂ કરો - Start Test</button>
 </div>
 
 <div id="testArea" style="display:none;">
-<div class="timerbar"><span>⏰ <span id="timerLbl">બાકી સમય</span></span><b id="timer">20:00</b><span id="qCountLbl">1 / 40</span></div>
+<div class="timerbar"><span>⏰ <span id="timerLbl">બાકી સમય</span></span><b id="timer">10:00</b><span id="qCountLbl">1 / 40</span></div>
 <div class="progress"><div id="bar"></div></div>
 <div class="card"><h3 id="secTitle">ગણિત</h3><div class="qbox"><b id="qText"></b><div id="opts"></div></div>
 <button class="bigbtn" onclick="nextQ()" id="nextBtn" style="background:#6A00FF;">આગળ ➡️ Next</button>
@@ -87,16 +87,16 @@ td,th{border:1px solid #ddd;padding:7px;text-align:center}th{background:#6A00FF;
 <p class="small">© My Brain Test • Rameshkumar Patel • 9904078804<br>આ Test ફક્ત બાળકની હાલની ક્ષમતા જાણવા માટે છે. સારું પરિણામ જોઈતું હોય તો યાદશક્તિની ટ્રેનિંગથી સુધારી શકાય છે.</p>
 
 <script>
-let LANG='gu', STD=0, QS=[], QI=0, SCORE=0, SEC=1200, TIMER=null, STU={};
+let LANG='gu', STD=0, QS=[], QI=0, SCORE=0, SEC=600, TIMER=null, STU={};
 let T={
-gu:{name:'પૂરું નામ *',phone:'WhatsApp નંબર *',school:'સ્કૂલનું નામ *',medium:'સ્કૂલનું માધ્યમ *',std:'ધોરણ પસંદ કરો *',langTitle:'1. ભાષા પસંદ કરો',rule:'કુલ 40 સવાલ - 20 મિનિટ. 20 મિનિટ પૂરી થશે એટલે Test આપોઆપ બંધ થઈ જશે. વચ્ચે Back નહીં કરવું.',start:'➡️ Test શરૂ કરો',time:'બાકી સમય',next:'આગળ ➡️ Next',finish:'✅ Test પૂરો કરો',sec:['ગણિત','યાદશક્તિ','તર્ક - Logic','ભાષા']},
-hi:{name:'पूरा नाम *',phone:'WhatsApp नंबर *',school:'स्कूल का नाम *',medium:'स्कूल का माध्यम *',std:'कक्षा चुनें *',langTitle:'1. भाषा चुनें',rule:'कुल 40 सवाल - 20 मिनट. 20 मिनट पूरे होते ही Test अपने आप बंद हो जाएगा. बीच में Back नहीं करना.',start:'➡️ Test शुरू करें',time:'बचा समय',next:'आगे ➡️ Next',finish:'✅ Test खत्म करें',sec:['गणित','यादशक्ति','तर्क - Logic','भाषा']},
-en:{name:'Full Name *',phone:'WhatsApp Number *',school:'School Name *',medium:'School Medium *',std:'Select Class *',langTitle:'1. Select Language',rule:'Total 40 Questions - 20 Minutes. Test will auto-submit after 20 minutes. Do not press Back in between.',start:'➡️ Start Test',time:'Time Left',next:'Next ➡️',finish:'✅ Finish Test',sec:['Maths','Memory','Logic','Language']}
+gu:{name:'પૂરું નામ *',phone:'WhatsApp નંબર *',school:'સ્કૂલનું નામ *',medium:'સ્કૂલનું માધ્યમ *',std:'ધોરણ પસંદ કરો *',langTitle:'1. ભાષા પસંદ કરો',rule:'કુલ 40 સવાલ - 10 મિનિટ. 10 મિનિટ પૂરી થશે એટલે Test આપોઆપ બંધ થઈ જશે. વચ્ચે Back નહીં કરવું.',start:'➡️ Test શરૂ કરો',time:'બાકી સમય',next:'આગળ ➡️ Next',finish:'✅ Test પૂરો કરો',sec:['ગણિત','યાદશક્તિ','તર્ક - Logic','ભાષા']},
+hi:{name:'पूरा नाम *',phone:'WhatsApp नंबर *',school:'स्कूल का नाम *',medium:'स्कूल का माध्यम *',std:'कक्षा चुनें *',langTitle:'1. भाषा चुनें',rule:'कुल 40 सवाल - 10 मिनट. 10 मिनट पूरे होते ही Test अपने आप बंद हो जाएगा. बीच में Back नहीं करना.',start:'➡️ Test शुरू करें',time:'बचा समय',next:'आगे ➡️ Next',finish:'✅ Test खत्म करें',sec:['गणित','यादशक्ति','तर्क - Logic','भाषा']},
+en:{name:'Full Name *',phone:'WhatsApp Number *',school:'School Name *',medium:'School Medium *',std:'Select Class *',langTitle:'1. Select Language',rule:'Total 40 Questions - 10 Minutes. Test will auto-submit after 10 minutes. Do not press Back in between.',start:'➡️ Start Test',time:'Time Left',next:'Next ➡️',finish:'✅ Finish Test',sec:['Maths','Memory','Logic','Language']}
 };
 function setLang(l,el){LANG=l;document.querySelectorAll('.langBtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');let t=T[l];document.getElementById('lblName').innerText=t.name;document.getElementById('lblPhone').innerText=t.phone;document.getElementById('lblSchool').innerText=t.school;document.getElementById('lblMedium').innerText=t.medium;document.getElementById('lblStd').innerText=t.std;document.getElementById('lblLangTitle').innerText=t.langTitle;document.getElementById('ruleTxt').innerText=t.rule;document.getElementById('startBtn').innerText=t.start;document.getElementById('timerLbl').innerText=t.time;document.getElementById('nextBtn').innerText=t.next;document.getElementById('finishBtn').innerText=t.finish;
-if(l=='gu'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='ધોરણ '+(i+5));document.getElementById('topSub').innerText='ગુજરાતી • हिन्दी • English | ધોરણ 5 થી 10 | 20 મિનિટ | 40 સવાલ | 100% FREE';}
-if(l=='hi'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='कक्षा '+(i+5));document.getElementById('topSub').innerText='गुजराती • हिन्दी • English | कक्षा 5 से 10 | 20 मिनट | 40 सवाल | 100% FREE';}
-if(l=='en'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='Class '+(i+5));document.getElementById('topSub').innerText='Gujarati • Hindi • English | Class 5 to 10 | 20 Minutes | 40 Questions | 100% FREE';}
+if(l=='gu'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='ધોરણ '+(i+5));document.getElementById('topSub').innerText='ગુજરાતી • हिन्दी • English | ધોરણ 5 થી 10 | 10 મિનિટ | 40 સવાલ | 100% FREE';}
+if(l=='hi'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='कक्षा '+(i+5));document.getElementById('topSub').innerText='गुजराती • हिन्दी • English | कक्षा 5 से 10 | 10 मिनट | 40 सवाल | 100% FREE';}
+if(l=='en'){document.querySelectorAll('.stdBtn').forEach((b,i)=>b.innerText='Class '+(i+5));document.getElementById('topSub').innerText='Gujarati • Hindi • English | Class 5 to 10 | 10 Minutes | 40 Questions | 100% FREE';}
 }
 function setStd(s,el){STD=s;document.querySelectorAll('.stdBtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
 function mkQs(){
@@ -115,11 +115,11 @@ let n=document.getElementById('fName').value.trim(),p=document.getElementById('f
 if(!n||!p||!s){alert(LANG=='gu'?'નામ, નંબર અને સ્કૂલ ત્રણેય ભરો':LANG=='hi'?'नाम, नंबर और स्कूल तीनों भरें':'Fill Name, Number and School');return;}
 if(!STD){alert(LANG=='gu'?'ધોરણ પસંદ કરો':LANG=='hi'?'कक्षा चुनें':'Select Class');return;}
 STU={name:n,phone:p,school:s,medium:document.getElementById('fMedium').value,std:STD,lang:LANG,id:'MBT-'+STD+'-2026-'+Math.floor(1000+Math.random()*9000)};
-mkQs();QI=0;SCORE=0;SEC=1200;
+mkQs();QI=0;SCORE=0;SEC=600;
 document.getElementById('formCard').style.display='none';
 document.getElementById('testArea').style.display='block';
 showQ();
-clearInterval(TIMER);TIMER=setInterval(()=>{SEC--;let m=Math.floor(SEC/60),ss=SEC%60;let el=document.getElementById('timer');el.innerText=String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');if(SEC<=120)el.style.color='#FF3D00';if(SEC<=0){clearInterval(TIMER);submitTest();}},1000);
+clearInterval(TIMER);TIMER=setInterval(()=>{SEC--;let m=Math.floor(SEC/60),ss=SEC%60;let el=document.getElementById('timer');el.innerText=String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');if(SEC<=60)el.style.color='#FF3D00';if(SEC<=0){clearInterval(TIMER);submitTest();}},1000);
 }
 let sel=-1;
 function showQ(){let q=QS[QI];document.getElementById('qCountLbl').innerText=(QI+1)+' / 40';document.getElementById('bar').style.width=((QI)/40*100)+'%';document.getElementById('secTitle').innerText=T[LANG].sec[q.sec]+' • '+(LANG=='gu'?'ભાગ':LANG=='hi'?'भाग':'Part')+' '+(q.sec+1);document.getElementById('qText').innerText=q.q;sel=-1;let h='';q.opts.forEach((o,i)=>{h+='<label class="opt" onclick="pickOpt('+i+')"><input type="radio" name="opt"> '+o+'</label>'});document.getElementById('opts').innerHTML=h;window.scrollTo(0,0);}
