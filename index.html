@@ -594,12 +594,43 @@ function myActivate(){
   document.getElementById('joinedIDShow').innerText = "તમારી ID: " + newID + " | વાલી: " + sponsor;
   alert("🎉 FREE ACTIVATE થઈ ગયું! તમારી ID: " + newID);
 }
+// ===== MY BRAIN TEST - 4 બાળકોનું LOCK =====
+function getBrainTestCount(){
+  var myID = localStorage.getItem('myID') || 'NO-ID';
+  return parseInt(localStorage.getItem('braintest_count_' + myID) || "0");
+}
+function showBrainTestLock(){
+  var myID = localStorage.getItem('myID');
+  var count = getBrainTestCount();
+  if(confirm("🔒 LOCK થઈ ગયું છે\n\nID " + myID + " ના 4 બાળકોના Test પૂરા થઈ ગયા છે. (" + count + "/4)\n\nનવી FREE ID બનાવવી છે? OK દબાવો.")){
+    // જૂની ID ડિલીટ કરીને નવી બનાવવા દો
+    localStorage.removeItem('myActivated');
+    localStorage.removeItem('myID');
+    localStorage.removeItem('mySponsor');
+    localStorage.removeItem('myTempID');
+    document.getElementById('joined-show').style.display = 'none';
+    document.getElementById('join-form').style.display = 'block';
+    document.getElementById('my-join-box').scrollIntoView({behavior:'smooth'});
+    alert("જૂની ID ડિલીટ થઈ ગઈ. હવે નવી ID બનાવો.");
+  }
+  return false;
+}
 function goToTest(page){
   if(localStorage.getItem('myActivated') !== 'yes'){
     alert("⚠️ પહેલા ID બનાવીને FREE ACTIVATE કરો!");
     document.getElementById('my-join-box').scrollIntoView({behavior:'smooth'});
     return false;
   }
+  // 4 નું Lock ચેક કરો
+  if(getBrainTestCount() >= 4){
+    showBrainTestLock();
+    return false;
+  }
+  // Test શરૂ થાય એટલે 1 ગણો
+  var myID = localStorage.getItem('myID');
+  var c = getBrainTestCount() + 1;
+  localStorage.setItem('braintest_count_' + myID, c);
+  alert("🧠 My Brain Test શરૂ થાય છે.\nતમારી ID: " + myID + "\nઆ બાળક નંબર: " + c + "/4");
   window.location.href = page;
   return true;
 }
