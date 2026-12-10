@@ -642,6 +642,18 @@ window.addEventListener('load', function(){
     document.getElementById('joinedIDShow').innerText = "તમારી ID: " + localStorage.getItem('myID') + " | વાલી: " + localStorage.getItem('mySponsor');
   }
 });
+// AUTO FILL - Mobile + Name યાદ રાખશે
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var last = localStorage.getItem("lastUser");
+    if(last){
+      var u = JSON.parse(localStorage.getItem("user_"+last) || "{}");
+      if(u.name) document.getElementById("userName").value = u.name;
+      if(u.mobile) document.getElementById("userMobile").value = u.mobile;
+      if(u.pass) document.getElementById("userPass").value = u.pass;
+    }
+  }, 500);
+});
 </script>
 </body>
 </html>
