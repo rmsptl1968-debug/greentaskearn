@@ -254,9 +254,9 @@ td,th{border:1px solid #444;padding:6px;text-align:center}th{background:#145a1e}
 </div>
 <!-- Pond5 Box End -->
 <div class="card" id="loginCard"><h3>🔐 User Login / Register</h3>
-<input id="userName" placeholder="તમારું નામ">
-<input id="userMobile" placeholder="Mobile Number">
-<input id="userPass" type="password" placeholder="Password - ઓછામાં ઓછા 4 અંક">
+<input id="userName" placeholder="તમારું નામ"autocomplete="name" >
+<input id="userMobile"placeholder="Mobile Number" autocomplete="tel">
+<input id="userPass" type="password" placeholder="Password" autocomplete="current-password">- ઓછામાં ઓછા 4 અંક">
 <input id="referBy" placeholder="Refer Code - કોઈએ આપ્યો હોય તો (Optional)">
 <button class="btn btn-y" onclick="doLogin()">Login / Register કરો</button>
 <button class="btn" onclick="forgotPass()" style="background:#333;color:#f1c40f;border:1px solid #f1c40f;">🔑 Password ભૂલી ગયા?</button>
