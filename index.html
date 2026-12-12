@@ -618,6 +618,11 @@ function myCreateID(){
   document.getElementById('myNewID').innerText = newID;
   document.getElementById('mySponsorShow').innerText = "તમારા વાલીની ID: " + sponsor;
 }
+function goToTest(page){
+  var myID = localStorage.getItem('myTempID') || "GT-36781";
+  window.location.href = page + "?id=" + myID;
+  return false;
+}
 function myActivate(){
   var newID = localStorage.getItem('myTempID');
   var sponsor = localStorage.getItem('myTempSponsor');
