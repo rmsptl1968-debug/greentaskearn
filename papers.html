@@ -3,126 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Exam Paper - Rs.5100</title>
+<title>Student Exam Paper - Secure</title>
 <style>
-body{font-family:Arial; background:#f2f2f2; margin:0; padding:15px}
-.box{background:white; padding:18px; border-radius:12px; max-width:500px; margin:auto; box-shadow:0 2px 10px #ccc}
-h2{text-align:center; color:#0a8a3a}
-input{width:100%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:8px; font-size:16px; box-sizing:border-box}
-button{width:100%; padding:13px; background:#0a8a3a; color:white; border:none; border-radius:8px; font-size:17px; font-weight:bold}
-.cat{background:#e8f8ee; padding:12px; border-radius:10px; margin:10px 0}
-a.sub{display:block; background:white; padding:10px; margin:6px 0; border-radius:8px; text-decoration:none; color:#222; border:1px solid #ddd}
-.hidden{display:none}
-.price{background:#fff3cd; padding:12px; border-radius:10px; text-align:center; font-weight:bold}
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:15px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.box{background:#fff;max-width:500px;margin:auto;padding:20px;border-radius:12px;box-shadow:0 0 10px #ccc}
+h2{text-align:center;color:#0b6e4f}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:13px;background:#128C7E;color:#fff;border:none;border-radius:8px;font-size:18px;font-weight:bold}
+.note{background:#fff3cd;padding:10px;border-radius:8px;font-size:14px;margin:10px 0}
+.offer{background:#e8f5e9;padding:10px;border-radius:8px;font-size:14px;margin:10px 0}
+#paper{display:none}
+#watermark{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:0.08;font-size:22px;font-weight:bold;color:#000;transform:rotate(-25deg);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;overflow:hidden}
+#watermark span{margin:30px}
+img{width:100%;border-radius:10px}
 </style>
 </head>
 <body>
 
+<div id="watermark"></div>
+
 <div class="box" id="formBox">
-<h2>📚 Student Exam Paper</h2>
-<div class="price">ધોરણ 10 અને 12 - આખા વર્ષના પેપર + જવાબો<br>ફી - Rs.5100 / એક વર્ષ<br><small>સ્કૂલ-ટ્યુશનમાં લાખો ખર્ચો કરો છો, અહીં તમને સીધું ફળ મળશે.</small></div>
+<h2>ધોરણ 10 અને 12 - Exam Paper</h2>
+<p style="text-align:center"><b>ફી Rs.5100 / એક વર્ષ</b></p>
+<div class="note">⚠️ નોંધ - 100% ગેરંટી નથી. Experts ના અનુભવથી તૈયાર કરેલું મટેરીઅલ છે.</div>
+<div class="offer">🎁 ઓફર - 5 નવા વિદ્યાર્થી લાવો તો એક વખત 20% રાહત</div>
 
-<p style="background:#fff3cd; padding:10px; border-radius:8px; font-size:13px; text-align:center; color:#333; border:1px solid #ffcc00;">
-⚠️ <b>નોંધ :</b> 100% બધું જ સાચું આવશે એની ગેરંટી નથી. આ મટેરીઅલ Experts ના અનુભવથી તૈયાર કરેલું છે. મહેનત કરશો તો સારું પરિણામ ચોક્કસ આવશે.
-</p>
-
-<br>
-<p><b>સ્ટેપ 1 - ફોર્મ ભરો</b></p>
-<input id="gteId" placeholder="1. વાલીનો Green Task Earn ID નંબર">
-<input id="sName" placeholder="2. વિદ્યાર્થીનું નામ">
-<input id="school" placeholder="3. સ્કૂલનું નામ">
-<input id="area" placeholder="4. એરિયા / ગામ">
-<input id="faculty" placeholder="5. Faculty - દા.ત. 10 GSEB Gujarati / 12 Science">
-<button onclick="submitForm()">ફોર્મ સબમિટ કરો ➡️</button>
-<p style="font-size:13px; color:#555">🎁 <b>ઓફર -</b> તમે 5 નવા વિદ્યાર્થીને આ સિસ્ટમ અપાવશો તો તમને એક વખત 20% એટલે Rs.1020 ની રાહત મળશે. આ ચેઇન નથી, ફક્ત એક જ વાર મળશે.</p>
+<input id="sid" placeholder="Student ID લખો">
+<input id="sname" placeholder="વિદ્યાર્થીનું નામ">
+<input id="school" placeholder="સ્કૂલનું નામ">
+<input id="area" placeholder="એરિયા / ગામ">
+<select id="faculty">
+<option value="">Faculty પસંદ કરો</option>
+<option>10 GSEB Gujarati</option>
+<option>10 GSEB English</option>
+<option>10 CBSE</option>
+<option>12 Arts GSEB Gujarati</option>
+<option>12 Arts GSEB English</option>
+<option>12 Science GSEB Gujarati</option>
+<option>12 Science GSEB English</option>
+<option>12 Commerce GSEB Gujarati</option>
+<option>12 Commerce GSEB English</option>
+<option>12 CBSE Arts</option>
+<option>12 CBSE Science</option>
+<option>12 CBSE Commerce</option>
+</select>
+<input id="pin" placeholder="સર એ આપેલો PIN લખો">
+<button onclick="submitForm()">ફોર્મ સબમિટ કરો</button>
+<p style="font-size:13px;text-align:center">PATEL RAMESHKUMAR GIRDHARLAL<br>RAMESHKUMAR : 99040 78804</p>
 </div>
 
-<div class="box hidden" id="payBox">
-<h2>💳 પેમેન્ટ કરો - Rs.5100</h2>
-<p style="text-align:center">નીચેના QR ને PhonePe થી સ્કેન કરીને પેમેન્ટ કરો</p>
-<img src="phonepe.jpg" style="width:220px; display:block; margin:auto; border:1px solid #ddd; border-radius:10px">
-<p style="text-align:center"><b>RAMESH GIRDHARLAL PATEL</b><br>Rs.5100</p>
-<p style="text-align:center; font-size:14px">પેમેન્ટ થઈ ગયા પછી સ્ક્રીનશોટ WhatsApp પર મોકલો.<br>સર પૈસા ચેક કરીને તમને <b>તમારી અલગ PIN</b> આપશે.</p>
-<button onclick="sendScreenshot()">📲 સ્ક્રીનશોટ WhatsApp પર મોકલો</button>
-<br><br>
-<button onclick="showCodeBox()" style="background:#333">મારી પાસે PIN છે - આગળ વધો ➡️</button>
-<p style="font-size:12px; text-align:center; color:#777;">પેમેન્ટ કર્યા પછી રિફંડ મળશે નહીં. ફોર્મ ભરતા પહેલા સમજીને ભરવું.</p>
+<div class="box" id="paper">
+<h2 id="paperTitle"></h2>
+<p style="text-align:center">આ પેપર Download કે Screenshot કરવું સખત મનાઈ છે.<br>તમારું નામ આખા પેપર પર Watermark માં છે.</p>
+<img src="phonepe.jpg" alt="PhonePe QR">
+<p style="text-align:center"><b>RAMESH GIRDHARLAL PATEL<br>Rs.5100 ભરો અને સ્ક્રીનશોટ સરને મોકલો</b></p>
+<div id="paperContent" style="border:1px solid #ddd;padding:15px;border-radius:10px;min-height:300px">
+<p><b>તમારું Exam Paper અહીં દેખાશે.</b></p>
+<p id="facultyShow"></p>
+<p>સર PIN ચેક કર્યા પછી આ જગ્યાએ તમારા Faculty નું પેપર મૂકશે.</p>
 </div>
-
-<div class="box hidden" id="codeBox">
-<h2>🔐 તમારી PIN નાખો</h2>
-<p style="text-align:center">સરે આપેલી તમારી અલગ PIN નાખો. ફક્ત તમારી Faculty ના પેપર જ ખુલશે.</p>
-<input id="codeInput" placeholder="PIN નાખો - દા.ત. 10-GSEB-1234">
-<button onclick="checkCode()">Unlock 🔓</button>
-<p id="codeMsg" style="color:red; text-align:center"></p>
-</div>
-
-<div class="box hidden" id="papersBox">
-<h2>✅ Welcome <span id="showName"></span></h2>
-<p style="text-align:center">તમારી Faculty - <b><span id="showFaculty"></span></b></p>
-<div id="paperList"></div>
-<div id="paperContent" style="background:#fffbe6; padding:12px; border-radius:10px; margin-top:10px"></div>
 </div>
 
 <script>
-const WA_NUM = "919904078804";
-const PINS = {
-  "GTE-1001-8804RA": "10 GSEB Gujarati",
-  "10-GSEB-1234": "10 GSEB Gujarati",
-  "12-SCI-5678": "12 Science GSEB Gujarati",
-  "12-COM-5678": "12 Commerce GSEB Gujarati",
-  "12-ARTS-5678": "12 Arts GSEB Gujarati"
-};
-const PAPERS = {
-  "10 GSEB Gujarati": ["ગણિત", "વિજ્ઞાન", "ગુજરાતી", "અંગ્રેજી", "સામાજિક વિજ્ઞાન"],
-  "12 Science GSEB Gujarati": ["ભૌતિક વિજ્ઞાન", "રસાયણ વિજ્ઞાન", "જીવ વિજ્ઞાન", "ગણિત", "અંગ્રેજી", "ગુજરાતી"],
-  "12 Commerce GSEB Gujarati": ["હિસાબ", "આંકડાશાસ્ત્ર", "અર્થશાસ્ત્ર", "વ્યવસાય", "અંગ્રેજી", "ગુજરાતી"],
-  "12 Arts GSEB Gujarati": ["ઇતિહાસ", "ભૂગોળ", "અર્થશાસ્ત્ર", "મનોવિજ્ઞાન", "અંગ્રેજી", "ગુજરાતી"]
-};
+// 1. DOWNLOAD / COPY / RIGHT CLICK / PRINT BLOCK
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey && ['s','p','u','c','a'].includes(e.key.toLowerCase())){e.preventDefault();alert('Download / Copy બંધ છે');}
+  if(e.key=='PrintScreen'){e.preventDefault();alert('Screenshot લેવો મનાઈ છે');}
+});
+window.addEventListener('beforeprint',e=>{e.preventDefault();alert('Print બંધ છે');return false;});
+
+// 2. FORM + ONE FACULTY LOCK
 function submitForm(){
-  let id=document.getElementById('gteId').value.trim();
-  let name=document.getElementById('sName').value.trim();
-  let school=document.getElementById('school').value.trim();
-  let area=document.getElementById('area').value.trim();
-  let faculty=document.getElementById('faculty').value.trim();
-  if(!id||!name||!school||!area||!faculty){alert("બધા 5 ખાના ભરો");return;}
-  localStorage.setItem('gte_student', JSON.stringify({id,name,school,area,faculty}));
-  document.getElementById('formBox').classList.add('hidden');
-  document.getElementById('payBox').classList.remove('hidden');
-}
-function sendScreenshot(){
-  let s=JSON.parse(localStorage.getItem('gte_student')||'{}');
-  let msg="Payment Screenshot - Exam Paper%0A%0AGTE ID: "+encodeURIComponent(s.id||'')+"%0AName: "+encodeURIComponent(s.name||'')+"%0ASchool: "+encodeURIComponent(s.school||'')+"%0AArea: "+encodeURIComponent(s.area||'')+"%0AFaculty: "+encodeURIComponent(s.faculty||'')+"%0A%0AMe Rs.5100 payment karyu che, screenshot moklu chu.";
-  window.open("https://wa.me/"+WA_NUM+"?text="+msg,"_blank");
-}
-function showCodeBox(){
-  document.getElementById('payBox').classList.add('hidden');
-  document.getElementById('codeBox').classList.remove('hidden');
-}
-function checkCode(){
-  let c=document.getElementById('codeInput').value.trim();
-  if(!PINS[c]){document.getElementById('codeMsg').innerText="ખોટી PIN છે, સરને ફોન કરો";return;}
-  let device=localStorage.getItem('gte_device');
-  let myDevice=navigator.userAgent+screen.width;
-  if(!device){localStorage.setItem('gte_device',myDevice);}
-  else if(device!==myDevice){document.getElementById('codeMsg').innerText="આ PIN બીજા મોબાઈલમાં વપરાઈ ગઈ છે";return;}
-  let faculty=PINS[c];
-  let st=JSON.parse(localStorage.getItem('gte_student')||'{}');
-  document.getElementById('showName').innerText=st.name||'';
-  document.getElementById('showFaculty').innerText=faculty;
-  let list = PAPERS[faculty] || ["પેપર ટૂંક સમયમાં આવશે"];
-  let html="";
-  list.forEach(sub=>{ html += '<a class="sub" href="#" onclick="openPaper(\''+faculty+' - '+sub+'\')">'+sub+' - પેપર + જવાબો</a>'; });
-  document.getElementById('paperList').innerHTML='<div class="cat">'+html+'</div>';
-  document.getElementById('codeBox').classList.add('hidden');
-  document.getElementById('papersBox').classList.remove('hidden');
-}
-function openPaper(title){
-  document.getElementById('paperContent').innerHTML="<b>"+title+"</b><br><br>📄 અહીં "+title+" ના સવાલો + જવાબો આવશે.<br>સર હમણાં પેપર અપલોડ કરી રહ્યા છે.";
-}
-if(localStorage.getItem('gte_student')){
-  document.getElementById('formBox').classList.add('hidden');
-  document.getElementById('payBox').classList.remove('hidden');
+  let id=document.getElementById('sid').value.trim();
+  let name=document.getElementById('sname').value.trim();
+  let faculty=document.getElementById('faculty').value;
+  let pin=document.getElementById('pin').value.trim();
+  if(!id||!name||!faculty||!pin){alert('બધા ખાના ભરો');return;}
+
+  let locked=localStorage.getItem('locked_faculty');
+  let lockedId=localStorage.getItem('locked_id');
+  if(locked && lockedId==id && locked!=faculty){
+    alert('તમે ફક્ત '+locked+' જ ખોલી શકો છો. બીજું ધોરણ ખુલશે નહીં.');
+    return;
+  }
+  // First time lock
+  if(!locked){
+    localStorage.setItem('locked_faculty',faculty);
+    localStorage.setItem('locked_id',id);
+  }
+
+  // 3. WATERMARK - NAME + ID
+  let wm=document.getElementById('watermark');
+  let txt=name+' | '+id+' | '+faculty;
+  wm.innerHTML='';
+  for(let i=0;i<24;i++){let s=document.createElement('span');s.innerText=txt;wm.appendChild(s);}
+
+  document.getElementById('formBox').style.display='none';
+  document.getElementById('paper').style.display='block';
+  document.getElementById('paperTitle').innerText=faculty+' - Exam Paper';
+  document.getElementById('facultyShow').innerText='Faculty : '+faculty+' | ID : '+id+' | Name : '+name;
+  window.scrollTo(0,0);
 }
 </script>
 </body>
