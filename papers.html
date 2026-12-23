@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Exam Paper - Secret</title>
+<style>
+body{font-family:Arial; background:#f2f2f2; margin:0; padding:15px}
+.box{background:white; padding:18px; border-radius:12px; max-width:500px; margin:auto; box-shadow:0 2px 10px #ccc}
+h2{text-align:center; color:#0a8a3a}
+input,select{width:100%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:8px; font-size:16px; box-sizing:border-box}
+button{width:100%; padding:13px; background:#0a8a3a; color:white; border:none; border-radius:8px; font-size:17px; font-weight:bold}
+.cat{background:#e8f8ee; padding:12px; border-radius:10px; margin:10px 0}
+.cat b{color:#0a8a3a}
+a.sub{display:block; background:white; padding:10px; margin:6px 0; border-radius:8px; text-decoration:none; color:#222; border:1px solid #ddd}
+.hidden{display:none}
+small{color:#777}
+</style>
+</head>
+<body>
+
+<div class="box" id="formBox">
+<h2>📚 Student Exam Paper</h2>
+<p style="text-align:center">પહેલા ફોર્મ ભરો, પછી જ પેપર ખુલશે</p>
+<input id="gteId" placeholder="1. વાલીનો Green Task Earn ID નંબર - દા.ત. GTE1234">
+<input id="sName" placeholder="2. વિદ્યાર્થીનું નામ">
+<input id="school" placeholder="3. સ્કૂલનું નામ">
+<input id="area" placeholder="4. એરિયા / ગામ - દા.ત. ભચાઉ">
+<button onclick="submitForm()">ફોર્મ સબમિટ કરો ➡️</button>
+<small>ફોર્મ ભરતા જ માહિતી સરને WhatsApp પર મળી જશે.</small>
+</div>
+
+<div class="box hidden" id="codeBox">
+<h2>🔐 Secret Code</h2>
+<p style="text-align:center">સર પાસેથી મળેલો Secret Code નાખો</p>
+<input id="codeInput" placeholder="Secret Code નાખો">
+<button onclick="checkCode()">Unlock 🔓</button>
+<p id="codeMsg" style="color:red; text-align:center"></p>
+</div>
+
+<div class="box hidden" id="papersBox">
+<h2>✅ Welcome <span id="showName"></span></h2>
+<p style="text-align:center">નીચેથી તમારું ધોરણ પસંદ કરો</p>
+
+<div class="cat"><b>ધોરણ 10</b>
+<a class="sub" href="#" onclick="openPaper('10 GSEB Gujarati')">10 - GSEB - ગુજરાતી Medium</a>
+<a class="sub" href="#" onclick="openPaper('10 GSEB English')">10 - GSEB - English Medium</a>
+<a class="sub" href="#" onclick="openPaper('10 CBSE Gujarati')">10 - CBSE - ગુજરાતી Medium</a>
+<a class="sub" href="#" onclick="openPaper('10 CBSE English')">10 - CBSE - English Medium</a>
+</div>
+
+<div class="cat"><b>ધોરણ 12 Arts</b>
+<a class="sub" href="#" onclick="openPaper('12 Arts GSEB Gujarati')">12 Arts - GSEB - ગુજરાતી</a>
+<a class="sub" href="#" onclick="openPaper('12 Arts GSEB English')">12 Arts - GSEB - English</a>
+<a class="sub" href="#" onclick="openPaper('12 Arts CBSE Gujarati')">12 Arts - CBSE - ગુજરાતી</a>
+<a class="sub" href="#" onclick="openPaper('12 Arts CBSE English')">12 Arts - CBSE - English</a>
+</div>
+
+<div class="cat"><b>ધોરણ 12 Science</b>
+<a class="sub" href="#" onclick="openPaper('12 Science GSEB Gujarati')">12 Science - GSEB - ગુજરાતી</a>
+<a class="sub" href="#" onclick="openPaper('12 Science GSEB English')">12 Science - GSEB - English</a>
+<a class="sub" href="#" onclick="openPaper('12 Science CBSE Gujarati')">12 Science - CBSE - ગુજરાતી</a>
+<a class="sub" href="#" onclick="openPaper('12 Science CBSE English')">12 Science - CBSE - English</a>
+</div>
+
+<div class="cat"><b>ધોરણ 12 Commerce</b>
+<a class="sub" href="#" onclick="openPaper('12 Commerce GSEB Gujarati')">12 Commerce - GSEB - ગુજરાતી</a>
+<a class="sub" href="#" onclick="openPaper('12 Commerce GSEB English')">12 Commerce - GSEB - English</a>
+<a class="sub" href="#" onclick="openPaper('12 Commerce CBSE Gujarati')">12 Commerce - CBSE - ગુજરાતી</a>
+<a class="sub" href="#" onclick="openPaper('12 Commerce CBSE English')">12 Commerce - CBSE - English</a>
+</div>
+
+<div id="paperContent" style="background:#fffbe6; padding:12px; border-radius:10px; margin-top:10px"></div>
+</div>
+
+<script>
+const SECRET = "GTE-1001-8804RA";
+const WA_NUM = "919904078804";
+
+function submitForm(){
+  let id = document.getElementById('gteId').value.trim();
+  let name = document.getElementById('sName').value.trim();
+  let school = document.getElementById('school').value.trim();
+  let area = document.getElementById('area').value.trim();
+  if(!id || !name || !school || !area){ alert("બધા 4 ખાના ભરો સર"); return; }
+  localStorage.setItem('gte_student', JSON.stringify({id,name,school,area}));
+  let msg = "New Student Paper Request%0A%0AGTE ID: "+encodeURIComponent(id)+"%0AName: "+encodeURIComponent(name)+"%0ASchool: "+encodeURIComponent(school)+"%0AArea: "+encodeURIComponent(area);
+  window.open("https://wa.me/"+WA_NUM+"?text="+msg, "_blank");
+  document.getElementById('formBox').classList.add('hidden');
+  document.getElementById('codeBox').classList.remove('hidden');
+}
+
+function checkCode(){
+  let c = document.getElementById('codeInput').value.trim();
+  if(c !== SECRET){ document.getElementById('codeMsg').innerText = "ખોટો Code છે, સરને ફોન કરો"; return; }
+  // એક જ મોબાઈલ લોક - Device Lock
+  let device = localStorage.getItem('gte_device');
+  let myDevice = navigator.userAgent + screen.width;
+  // પહેલી વખત હોય તો લોક કરો
+  if(!device){ localStorage.setItem('gte_device', myDevice); }
+  else if(device !== myDevice){ document.getElementById('codeMsg').innerText = "આ Code બીજા મોબાઈલમાં વપરાઈ ગયો છે, સરને ફોન કરો"; return; }
+  let st = JSON.parse(localStorage.getItem('gte_student')||'{}');
+  document.getElementById('showName').innerText = st.name || '';
+  document.getElementById('codeBox').classList.add('hidden');
+  document.getElementById('papersBox').classList.remove('hidden');
+}
+
+function openPaper(title){
+  document.getElementById('paperContent').innerHTML = "<b>"+title+"</b><br><br>📄 અહીં "+title+" ના બધા વિષયોના સવાલો + જવાબો આવશે.<br><br>સર હમણાં પેપર અપલોડ કરી રહ્યા છે.";
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+// જો પહેલેથી ફોર્મ ભરેલું હોય તો સીધું Code વાળું પેજ બતાવો
+if(localStorage.getItem('gte_student')){
+  document.getElementById('formBox').classList.add('hidden');
+  document.getElementById('codeBox').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
