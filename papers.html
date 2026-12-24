@@ -57,11 +57,7 @@ img{width:100%;border-radius:10px}
 <p style="text-align:center">આ પેપર Download કે Screenshot કરવું સખત મનાઈ છે.<br>તમારું નામ આખા પેપર પર Watermark માં છે.</p>
 <img src="phonepe.jpg" alt="PhonePe QR">
 <p style="text-align:center"><b>RAMESH GIRDHARLAL PATEL<br>Rs.5100 ભરો અને સ્ક્રીનશોટ સરને મોકલો</b></p>
-<div id="paperContent" style="border:1px solid #ddd;padding:15px;border-radius:10px;min-height:300px">
-<p><b>તમારું Exam Paper અહીં દેખાશે.</b></p>
-<p id="facultyShow"></p>
-<p>સર PIN ચેક કર્યા પછી આ જગ્યાએ તમારા Faculty નું પેપર મૂકશે.</p>
-</div>
+<div id="paperContent"></div>
 </div>
 
 <script>
@@ -106,39 +102,29 @@ function submitForm(){
   document.getElementById('formBox').style.display='none';
   document.getElementById('paper').style.display='block';
   document.getElementById('paperTitle').innerText=faculty+' - Exam Paper';
-  document.getElementById('facultyShow').innerText='Faculty : '+faculty+' | ID : '+id+' | Name : '+name;
+showPaper(faculty);
   window.scrollTo(0,0);
 }
+const PAPERS={
+"10 GSEB Gujarati":{"ગુજરાતી":"<p><b>પ્ર.1 જોડકાં:</b> ઘોડીની સ્વામીભક્તિ-જોરાવરસિંહ જાદવ, ભૂખથીય ભૂંડી ભીખ-પન્નાલાલ પટેલ, વાઇરલ ઇન્ફેક્શન-ગુણવંત શાહ, ચોપડાની ઈન્દ્રજાળ-ચંદ્રકાન્ત પંડયા</p><p><b>પ્ર.2 ખાલી જગ્યા:</b> અંકિત, માણેક, રવિશંકર મહારાજ, મુજપુર</p>","ગણિત":"","વિજ્ઞાન":"","સામાજિક વિજ્ઞાન":"","અંગ્રેજી":"","સંસ્કૃત":""},
+"10 GSEB English":{"Gujarati":"","Maths":"","Science":"","Social Science":"","English":"","Sanskrit":""},
+"10 CBSE":{"English":"","Maths":"","Science":"","Social Science":"","Hindi":""},
+"12 Arts GSEB Gujarati":{"ગુજરાતી":"","અર્થશાસ્ત્ર":"","ઇતિહાસ":"","ભૂગોળ":"","મનોવિજ્ઞાન":"","સમાજશાસ્ત્ર":"","અંગ્રેજી":""},
+"12 Arts GSEB English":{"Gujarati":"","Economics":"","History":"","Geography":"","Psychology":"","Sociology":"","English":""},
+"12 Science GSEB Gujarati":{"ભૌતિક વિજ્ઞાન":"","રસાયણ વિજ્ઞાન":"","જીવવિજ્ઞાન":"","ગણિત":"","ગુજરાતી":"","અંગ્રેજી":""},
+"12 Science GSEB English":{"Physics":"","Chemistry":"","Biology":"","Maths":"","Gujarati":"","English":""},
+"12 Commerce GSEB Gujarati":{"અર્થશાસ્ત્ર":"<p><b>31. માંગનો નિયમ</b></p><img src='12-eco-31.jpg.jpg'><p><b>32. પુરવઠાનો નિયમ</b></p><img src='12-eco-32.jpg.jpg'><p><b>33. સીમાંત ઉપયોગિતા</b></p><img src='12-eco-33.jpg.jpg'><p><b>34. રાષ્ટ્રીય આવક</b></p><img src='12-eco-34.jpg.jpg'><p><b>35. ફુગાવો</b></p><img src='12-eco-35.jpg.jpg'><p><b>36. મૂલ્ય સાપેક્ષતા</b></p><img src='12-eco-36.jpg.jpg'><p><b>38. ગરીબી</b></p><img src='12-eco-38.jpg.jpg'><p><b>39. RBI</b></p><img src='12-eco-39.jpg.jpg'><p><b>40. બેરોજગારી</b></p><img src='12-eco-40.jpg.jpg'>","નામાપદ્ધતિ":"","વાણિજ્ય વ્યવસ્થા":"","આંકડાશાસ્ત્ર":"","SP":"","ગુજરાતી":"","અંગ્રેજી":""},
+"12 Commerce GSEB English":{"Economics":"","Accountancy":"","Business Administration":"","Statistics":"","SP":"","Gujarati":"","English":""},
+"12 CBSE Arts":{"English":"","Economics":"","History":"","Geography":"","Psychology":""},
+"12 CBSE Science":{"Physics":"","Chemistry":"","Biology":"","Maths":"","English":""},
+"12 CBSE Commerce":{"Accountancy":"","Business Studies":"","Economics":"","English":""}
+};
+function showPaper(faculty){
+let s=PAPERS[faculty];let h="";
+if(!s){h="<p>તૈયાર થાય છે</p>";}
+else{for(let sub in s){h+="<details style='border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0'><summary style='font-size:18px;font-weight:bold;color:#0b6e4f'>"+sub+"</summary>"+(s[sub]||"<p>આ વિષયનું મટીરીયલ તૈયાર થાય છે.</p>")+"</details>";}}
+document.getElementById('paperContent').innerHTML=h;
+}
 </script>
-<div class="box">
-<h2>12 અર્થશાસ્ત્ર - મોટા સવાલો</h2>
-<p><b>31. માંગનો નિયમ</b></p>
-<img src="12-eco-31.jpg.jpg">
-<p>યાદ રાખો: સસ્તું = વધારે, મોંઘું = ઓછું</p>
-<p><b>32. પુરવઠાનો નિયમ</b></p>
-<img src="12-eco-32.jpg.jpg">
-<p>યાદ રાખો: ભાવ વધે, વેચનાર દોડે</p>
-<p><b>33. ઘટતી સીમાંત ઉપયોગિતા</b></p>
-<img src="12-eco-33.jpg.jpg">
-<p>યાદ રાખો: પહેલી કેરી વાહ! ચોથી કેરી બસ!</p>
-<p><b>34. રાષ્ટ્રીય આવકની મુશ્કેલીઓ</b></p>
-<img src="12-eco-34.jpg.jpg">
-<p>યાદ રાખો: બે-ગૃ-કા-ભા-રે</p>
-<p><b>35. ફુગાવાના ફાયદા-ગેરફાયદા</b></p>
-<img src="12-eco-35.jpg.jpg">
-<p>યાદ રાખો: દેવાદાર ખુશ, લોન આપનાર દુઃખી</p>
-<p><b>36. માંગની મૂલ્ય સાપેક્ષતા</b></p>
-<img src="12-eco-36.jpg.jpg">
-<p>યાદ રાખો: મીઠું = જડ, કાર = નરમ</p>
-<p><b>38. ભારતમાં ગરીબી</b></p>
-<img src="12-eco-38.jpg.jpg">
-<p>યાદ રાખો: ઝાડ, મૂળ=કારણ, શાખા=અસર, ફળ=ઉપાય</p>
-<p><b>39. RBI ના કાર્યો</b></p>
-<img src="12-eco-39.jpg.jpg">
-<p>યાદ રાખો: નો-બે-સ-શા-વિ</p>
-<p><b>40. ભારતમાં બેરોજગારી</b></p>
-<img src="12-eco-40.jpg.jpg">
-<p>યાદ રાખો: મો-છુ-શિ</p>
-</div>
 </body>
 </html>
