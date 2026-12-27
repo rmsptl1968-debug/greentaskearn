@@ -860,7 +860,7 @@ setInterval(function(){
     if(!kram[i]) return;
     if(m.parentNode.querySelector('img[src="'+kram[i][0]+'"]')) return;
     kram[i].slice().reverse().forEach(function(file){
-      var img = document.createElement('img');
+      var img = document.createElement('span');
       img.src = file;
       img.style.width = '100%';
       img.style.marginTop = '10px';
