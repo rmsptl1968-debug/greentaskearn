@@ -860,5 +860,34 @@ function kholo(id){
   if(x.style.display === 'block') x.scrollIntoView({behavior:'smooth'});
 }
 </script>
+<script>
+window.addEventListener('load', function(){
+  var badha = document.querySelectorAll('h1,h2,h3,div,p');
+  var khanu = null;
+  for(var i=0;i<badha.length;i++){
+    if(badha[i].children.length===0 && badha[i].textContent.indexOf('Student Exam Paper') > -1){
+      khanu = badha[i].parentNode;
+      break;
+    }
+  }
+  if(!khanu) return;
+  var navu = document.createElement('div');
+  navu.innerHTML = `
+  <button onclick="kholo('arth')" style="display:block;width:92%;margin:12px auto;padding:16px;background:#1565c0;color:red;font-size:20px;font-weight:bold;border:3px solid red;border-radius:14px;">📚 અર્થશાસ્ત્ર - વાર્તામાં જવાબો</button>
+  <div id="arth" style="display:none;"><img src="arthashastra-gujarati-1.jpg" style="width:100%;"><img src="arthashastra-gujarati-2.jpg" style="width:100%;"></div>
+
+  <button onclick="kholo('namana')" style="display:block;width:92%;margin:12px auto;padding:16px;background:#ffffff;color:red;font-size:20px;font-weight:bold;border:3px solid red;border-radius:14px;">📚 નામાના મૂળતત્વો - વાર્તામાં જવાબો</button>
+  <div id="namana" style="display:none;"><img src="namana-gujarati-1.jpg" style="width:100%;"><img src="namana-gujarati-2.jpg" style="width:100%;"></div>
+
+  <button onclick="kholo('ba')" style="display:block;width:92%;margin:12px auto;padding:16px;background:#e65100;color:red;font-size:20px;font-weight:bold;border:3px solid red;border-radius:14px;">📚 વાણિજ્ય વ્યવસ્થા - વાર્તામાં જવાબો</button>
+  <div id="ba" style="display:none;"><img src="ba-gujarati-1.jpg" style="width:100%;"><img src="ba-gujarati-2.jpg" style="width:100%;"></div>`;
+  khanu.appendChild(navu);
+});
+function kholo(id){
+  var x = document.getElementById(id);
+  x.style.display = (x.style.display === 'none') ? 'block' : 'none';
+  if(x.style.display === 'block') x.scrollIntoView({behavior:'smooth'});
+}
+</script>
 </body>
 </html>
