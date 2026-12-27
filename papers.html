@@ -1,144 +1,71 @@
 <!DOCTYPE html>
-<html lang="gu">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Exam Paper - Secure</title>
+<html lang="gu"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Exam Imp. Papers</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:15px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.box{background:#fff;max-width:500px;margin:auto;padding:20px;border-radius:12px;box-shadow:0 0 10px #ccc}
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:15px;user-select:none}
+.box{background:#fff;max-width:600px;margin:auto;padding:20px;border-radius:12px}
 h2{text-align:center;color:#0b6e4f}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:13px;background:#128C7E;color:#fff;border:none;border-radius:8px;font-size:18px;font-weight:bold}
-.note{background:#fff3cd;padding:10px;border-radius:8px;font-size:14px;margin:10px 0}
-.offer{background:#e8f5e9;padding:10px;border-radius:8px;font-size:14px;margin:10px 0}
+input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;font-size:16px;box-sizing:border-box}
+button{background:#128C7E;color:#fff;border:none;font-weight:bold}
+details{border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0}
+summary{font-size:18px;font-weight:bold;color:#0b6e4f}
+img{width:100%;border-radius:10px;margin:8px 0}
 #paper{display:none}
-#watermark{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:0.08;font-size:22px;font-weight:bold;color:#000;transform:rotate(-25deg);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;overflow:hidden}
+#watermark{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.08;font-weight:bold;transform:rotate(-25deg);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;overflow:hidden}
 #watermark span{margin:30px}
-img{width:100%;border-radius:10px}
-</style>
-</head>
-<body>
-
+</style></head><body>
 <div id="watermark"></div>
-
 <div class="box" id="formBox">
-<h2>ધોરણ 10 અને 12 - Exam Paper</h2>
-<p style="text-align:center"><b>ફી Rs.5100 / એક વર્ષ</b></p>
-<div class="note">⚠️ નોંધ - 100% ગેરંટી નથી. Experts ના અનુભવથી તૈયાર કરેલું મટેરીઅલ છે.</div>
-<div class="offer">🎁 ઓફર - 5 નવા વિદ્યાર્થી લાવો તો એક વખત 20% રાહત</div>
-
+<h2>Student Exam Imp. Papers</h2>
+<p style="text-align:center"><b>ધોરણ 10 અને 12 | ફી Rs.5100 / એક વર્ષ</b></p>
+<p>⚠️ નોંધ - 100% ગેરંટી નથી. Experts ના અનુભવથી તૈયાર કરેલું મટેરીઅલ છે.</p>
+<p>🎁 ઓફર - 5 નવા વિદ્યાર્થી લાવો તો એક વખત 20% રાહત</p>
 <input id="sid" placeholder="Student ID લખો">
 <input id="sname" placeholder="વિદ્યાર્થીનું નામ">
 <input id="school" placeholder="સ્કૂલનું નામ">
 <input id="area" placeholder="એરિયા / ગામ">
 <select id="faculty">
 <option value="">Faculty પસંદ કરો</option>
-<option>10 GSEB Gujarati</option>
-<option>10 GSEB English</option>
-<option>10 CBSE</option>
-<option>12 Arts GSEB Gujarati</option>
-<option>12 Arts GSEB English</option>
-<option>12 Science GSEB Gujarati</option>
-<option>12 Science GSEB English</option>
-<option>12 Commerce GSEB Gujarati</option>
-<option>12 Commerce GSEB English</option>
-<option>12 CBSE Arts</option>
-<option>12 CBSE Science</option>
-<option>12 CBSE Commerce</option>
+<option>10 GSEB Gujarati</option><option>10 GSEB English</option><option>10 CBSE</option>
+<option>12 Science GSEB Gujarati</option><option>12 Science GSEB English</option>
+<option>12 Commerce GSEB Gujarati</option><option>12 Commerce GSEB English</option>
+<option>12 CBSE Science</option><option>12 CBSE Commerce</option>
 </select>
 <input id="pin" placeholder="સર એ આપેલો PIN લખો">
 <button onclick="submitForm()">ફોર્મ સબમિટ કરો</button>
-<p style="font-size:13px;text-align:center">PATEL RAMESHKUMAR GIRDHARLAL<br>RAMESHKUMAR : 99040 78804</p>
+<p style="text-align:center;font-size:13px">PATEL RAMESHKUMAR GIRDHARLAL<br>99040 78804</p>
 </div>
-
 <div class="box" id="paper">
 <h2 id="paperTitle"></h2>
-<p style="text-align:center">આ પેપર Download કે Screenshot કરવું સખત મનાઈ છે.<br>તમારું નામ આખા પેપર પર Watermark માં છે.</p>
-<img src="phonepe.jpg" alt="PhonePe QR">
+<p style="text-align:center">Download કે Screenshot કરવું સખત મનાઈ છે.</p>
+<img src="phonepe.jpg">
 <p style="text-align:center"><b>RAMESH GIRDHARLAL PATEL<br>Rs.5100 ભરો અને સ્ક્રીનશોટ સરને મોકલો</b></p>
 <div id="paperContent"></div>
 </div>
-
 <script>
-// 1. DOWNLOAD / COPY / RIGHT CLICK / PRINT BLOCK
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('copy',e=>e.preventDefault());
-document.addEventListener('cut',e=>e.preventDefault());
-document.addEventListener('selectstart',e=>e.preventDefault());
-document.addEventListener('dragstart',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{
-  if(e.ctrlKey && ['s','p','u','c','a'].includes(e.key.toLowerCase())){e.preventDefault();alert('Download / Copy બંધ છે');}
-  if(e.key=='PrintScreen'){e.preventDefault();alert('Screenshot લેવો મનાઈ છે');}
-});
-window.addEventListener('beforeprint',e=>{e.preventDefault();alert('Print બંધ છે');return false;});
-
-// 2. FORM + ONE FACULTY LOCK
 function submitForm(){
-  let id=document.getElementById('sid').value.trim();
-  let name=document.getElementById('sname').value.trim();
-  let faculty=document.getElementById('faculty').value;
-  let pin=document.getElementById('pin').value.trim();
-  if(!id||!name||!faculty||!pin){alert('બધા ખાના ભરો');return;}
-
-  let locked=localStorage.getItem('locked_faculty');
-  let lockedId=localStorage.getItem('locked_id');
-  if(locked && lockedId==id && locked!=faculty){
-    alert('તમે ફક્ત '+locked+' જ ખોલી શકો છો. બીજું ધોરણ ખુલશે નહીં.');
-    return;
-  }
-  // First time lock
-  if(!locked){
-    localStorage.setItem('locked_faculty',faculty);
-    localStorage.setItem('locked_id',id);
-  }
-
-  // 3. WATERMARK - NAME + ID
-  let wm=document.getElementById('watermark');
-  let txt=name+' | '+id+' | '+faculty;
-  wm.innerHTML='';
-  for(let i=0;i<24;i++){let s=document.createElement('span');s.innerText=txt;wm.appendChild(s);}
-
-  document.getElementById('formBox').style.display='none';
-  document.getElementById('paper').style.display='block';
-  document.getElementById('paperTitle').innerText=faculty+' - Exam Paper';
-showPaper(faculty);
-  window.scrollTo(0,0);
+let id=sid.value.trim(),name=sname.value.trim(),f=faculty.value;
+if(!id||!name||!f||!pin.value.trim()){alert('બધા ખાના ભરો');return;}
+let locked=localStorage.getItem('locked_faculty'),lid=localStorage.getItem('locked_id');
+if(locked&&lid==id&&locked!=f){alert('તમે ફક્ત '+locked+' જ ખોલી શકો છો');return;}
+if(!locked){localStorage.setItem('locked_faculty',f);localStorage.setItem('locked_id',id);}
+watermark.innerHTML='';
+for(let i=0;i<24;i++){let s=document.createElement('span');s.innerText=name+' | '+id+' | '+f;watermark.appendChild(s);}
+formBox.style.display='none';paper.style.display='block';
+paperTitle.innerText=f+' - Imp. Papers';
+if(f=='12 Commerce GSEB Gujarati'){
+paperContent.innerHTML=
+"<details><summary>અર્થશાસ્ત્ર</summary><img src='arthashastre-gujarati-1.jpg'><img src='arthashastre-gujarati-2.jpg'></details>"+
+"<details><summary>નામાપદ્ધતિ (Account)</summary><img src='namana-gujarati-1.jpg'><img src='namana-gujarati-2.jpg'></details>"+
+"<details><summary>વાણિજ્ય વ્યવસ્થા (BA)</summary><img src='ba-gujarati-1.jpg'><img src='ba-gujarati-2.jpg'></details>"+
+"<details><summary>આંકડાશાસ્ત્ર</summary><p>તૈયાર થાય છે</p></details>"+
+"<details><summary>SP</summary><p>તૈયાર થાય છે</p></details>"+
+"<details><summary>ગુજરાતી</summary><p>તૈયાર થાય છે</p></details>"+
+"<details><summary>અંગ્રેજી</summary><p>તૈયાર થાય છે</p></details>";
+}else{paperContent.innerHTML='<p>આ Faculty ના Paper તૈયાર થાય છે.</p>';}
+window.scrollTo(0,0);
 }
-const PAPERS={
-"10 GSEB Gujarati":{"ગુજરાતી":"<p><b>પ્ર.1 જોડકાં:</b> ઘોડીની સ્વામીભક્તિ-જોરાવરસિંહ જાદવ, ભૂખથીય ભૂંડી ભીખ-પન્નાલાલ પટેલ, વાઇરલ ઇન્ફેક્શન-ગુણવંત શાહ, ચોપડાની ઈન્દ્રજાળ-ચંદ્રકાન્ત પંડયા</p><p><b>પ્ર.2 ખાલી જગ્યા:</b> અંકિત, માણેક, રવિશંકર મહારાજ, મુજપુર</p>","ગણિત":"","વિજ્ઞાન":"","સામાજિક વિજ્ઞાન":"","અંગ્રેજી":"","સંસ્કૃત":""},
-"10 GSEB English":{"Gujarati":"","Maths":"","Science":"","Social Science":"","English":"","Sanskrit":""},
-"10 CBSE":{"English":"","Maths":"","Science":"","Social Science":"","Hindi":""},
-"12 Arts GSEB Gujarati":{"ગુજરાતી":"","અર્થશાસ્ત્ર":"","ઇતિહાસ":"","ભૂગોળ":"","મનોવિજ્ઞાન":"","સમાજશાસ્ત્ર":"","અંગ્રેજી":""},
-"12 Arts GSEB English":{"Gujarati":"","Economics":"","History":"","Geography":"","Psychology":"","Sociology":"","English":""},
-"12 Science GSEB Gujarati":{"ભૌતિક વિજ્ઞાન":"","રસાયણ વિજ્ઞાન":"","જીવવિજ્ઞાન":"","ગણિત":"","ગુજરાતી":"","અંગ્રેજી":""},
-"12 Science GSEB English":{"Physics":"","Chemistry":"","Biology":"","Maths":"","Gujarati":"","English":""},
-"12 Commerce GSEB Gujarati":{"અર્થશાસ્ત્ર":"<p><b>31. માંગનો નિયમ</b></p><img src='12-eco-31.jpg.jpg'><p><b>32. પુરવઠાનો નિયમ</b></p><img src='12-eco-32.jpg.jpg'><p><b>33. સીમાંત ઉપયોગિતા</b></p><img src='12-eco-33.jpg.jpg'><p><b>34. રાષ્ટ્રીય આવક</b></p><img src='12-eco-34.jpg.jpg'><p><b>35. ફુગાવો</b></p><img src='12-eco-35.jpg.jpg'><p><b>36. મૂલ્ય સાપેક્ષતા</b></p><img src='12-eco-36.jpg.jpg'><p><b>38. ગરીબી</b></p><img src='12-eco-38.jpg.jpg'><p><b>39. RBI</b></p><img src='12-eco-39.jpg.jpg'><p><b>40. બેરોજગારી</b></p><img src='12-eco-40.jpg.jpg'>","નામાપદ્ધતિ":"","વાણિજ્ય વ્યવસ્થા":"","આંકડાશાસ્ત્ર":"","SP":"","ગુજરાતી":"","અંગ્રેજી":""},
-"12 Commerce GSEB English":{"Economics":"","Accountancy":"","Business Administration":"","Statistics":"","SP":"","Gujarati":"","English":""},
-"12 CBSE Arts":{"English":"","Economics":"","History":"","Geography":"","Psychology":""},
-"12 CBSE Science":{"Physics":"","Chemistry":"","Biology":"","Maths":"","English":""},
-"12 CBSE Commerce":{"Accountancy":"","Business Studies":"","Economics":"","English":""}
-};
-PAPERS["12 Commerce GSEB Gujarati"]["અર્થશાસ્ત્ર"]="<h3>વિભાગ A MCQ 1-20</h3><p>1.સ્તંભાકૃતિ 2.વિભાજિત સ્તંભ અને વૃત્તાંશ 3.રાષ્ટ્રીય આવક÷વસ્તી 4.માથાદીઠ ખર્ચ નથી 5.વિનિમયનું માધ્યમ 6.મૂલ્ય ઘટે 7.1949 8.ભેદભાવયુક્ત વ્યાજ દર 9.ગોવા 10.કેલરી 11.કૃષિ 12.અમુક સમયે કામ ન મળે 13.10 વર્ષે 14.મૃત્યુદર ઘટાડો 15.વરસાદ 16.સ્વામીનાથન 17.વેપાર ખાધ 18.ખાસ આર્થિક વિસ્તાર 19.વધુ રોજગારી 20.ભવિષ્યને નુકસાન વગર વિકાસ</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21.આલેખ: માહિતી ચિત્રમાં 22.રાષ્ટ્રીય આવક: એક વર્ષનું કુલ મૂલ્ય 23.વૃદ્ધિ: આવક વધારો, વિકાસ: જીવનધોરણ સુધારો 24.નાણું: સર્વસ્વીકાર્ય માધ્યમ 25.ફુગાવો: ભાવમાં સતત વધારો 26.બેંક દર: RBIનો ધિરાણ દર 27.સાપેક્ષ ગરીબી 28.બેરોજગારી: ઇચ્છા છતાં કામ ન મળે 29.જન્મદર: દર 1000એ જન્મ 30.વેપાર તુલા: નિકાસ-આયાત</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31.સ્તંભ વિરુદ્ધ વૃત્તાંશ 32.માથાદીઠ આવકની મર્યાદા 33.HDI: આયુષ્ય, શિક્ષણ, આવક 34.નાણાંના કાર્યો 35.ફુગાવાના કારણો 36.RBIના બે કાર્યો 37.ગરીબીના કારણો 38.છુપાયેલી બેરોજગારી 39.વસ્તીની અસરો 40.કૃષિની સમસ્યાઓ</p><h3>વિભાગ D મુદ્દાસર 41-47</h3><p>41.આલેખનું મહત્વ 42.વિકાસના નિર્દેશકો 43.ફુગાવાની અસરો 44.નાણાંકીય નીતિના સાધનો 45.ગરીબીના ઉપાયો 46.બેરોજગારીના પ્રકારો 47.વિદેશ વેપારનું મહત્વ</p><h3>વિભાગ E સવિસ્તર 48-52</h3><p><b>48.ગરીબીના કારણો અને ઉપાયો</b></p><img src='12-eco-48.jpg' onerror=\"this.style.display='none'\"><p><b>49.બેરોજગારીના કારણો અને ઉપાયો</b></p><img src='12-eco-49.jpg' onerror=\"this.style.display='none'\"><p><b>50.RBIના કાર્યો</b></p><img src='12-eco-50.jpg' onerror=\"this.style.display='none'\"><p><b>51.વસ્તી વધારાના કારણો</b></p><img src='12-eco-51.jpg' onerror=\"this.style.display='none'\"><p><b>52.આલેખ અને વિશ્લેષણ</b></p><img src='12-eco-52.jpg' onerror=\"this.style.display='none'\">";
-PAPERS["12 Commerce GSEB Gujarati"]["નામાપદ્ધતિ"]="<h3>વિભાગ A MCQ 1-20</h3><p>1.ભાગીદારી ધારો 1932 2.ભાગીદારોની મહત્તમ સંખ્યા 50 3.મૂડી પર વ્યાજ ખર્ચ છે 4.ઉપાડ પર વ્યાજ આવક છે 5.પાઘડી અદૃશ્ય મિલકત 6.પુનઃમૂલ્યાંકન ખાતું નફો-નુકસાન બતાવે 7.નિવૃત્તિ વખતે પાઘડી બાકીના ભાગીદારો આપે 8.વિસર્જન વખતે માલમિલકત નિકાલ ખાતું 9.ડિબેન્ચર એટલે દેવું 10.શેર એટલે માલિકી 11.રોકડ પ્રવાહ: સંચાલન, રોકાણ, નાણાંકીય 12.ઘસારો બિનરોકડ ખર્ચ 13.ચાલુ ગુણોત્તર 2:1 આદર્શ 14.દેવા-ઈક્વિટી ગુણોત્તર 15.કુલ નફો = વેચાણ-પડતર 16.ચોખ્ખો નફો ગુણોત્તર 17.સ્ટોક ફેરબદલી દર 18.દેવાદાર ફેરબદલી દર 19.કમ્પ્યુટર હિસાબમાં Tally 20.Spreadsheet એટલે Excel</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21.ભાગીદારી: બે કે વધુ વ્યક્તિ નફો વહેંચવા 22.પાઘડી: નામના કારણે વધુ કમાણી 23.ત્યાગનો ગુણોત્તર: જૂનો-નવો 24.લાભનો ગુણોત્તર: નવો-જૂનો 25.વિસર્જન: પેઢી બંધ 26.શેર મૂડી: શેરથી મળેલી રકમ 27.ડિબેન્ચર: લોનનું પ્રમાણપત્ર 28.ગુણોત્તર: બે રકમનો સંબંધ 29.રોકડ પ્રવાહ: રોકડની આવક-જાવક 30.ઘસારો: મિલકતના મૂલ્યમાં ઘટાડો</p><h3>વિભાગ C ટૂંકા દાખલા 31-40</h3><p>31.નફો વહેંચણી 32.મૂડી પર વ્યાજ 33.પાઘડીની ગણતરી 34.પુનઃમૂલ્યાંકન 35.નિવૃત્ત ભાગીદારની રકમ 36.વિસર્જન ખાતું 37.શેર બહાર પાડવા 38.ડિબેન્ચર બહાર પાડવા 39.ચાલુ ગુણોત્તર 40.રોકડ પ્રવાહના પ્રકાર</p><h3>વિભાગ D દાખલા 41-47</h3><p>41.ભાગીદારનો પ્રવેશ 42.ભાગીદારની નિવૃત્તિ 43.ભાગીદારનું મૃત્યુ 44.પેઢીનું વિસર્જન 45.શેર જપ્તી 46.ગુણોત્તર વિશ્લેષણ 47.રોકડ પ્રવાહ પત્રક</p><h3>વિભાગ E મોટા દાખલા 48-52</h3><p><b>48.પ્રવેશનો મોટો દાખલો</b></p><img src='12-acc-48.jpg' onerror=\"this.style.display='none'\"><p><b>49.નિવૃત્તિનો મોટો દાખલો</b></p><img src='12-acc-49.jpg' onerror=\"this.style.display='none'\"><p><b>50.વિસર્જનનો મોટો દાખલો</b></p><img src='12-acc-50.jpg' onerror=\"this.style.display='none'\"><p><b>51.શેર મૂડીનો મોટો દાખલો</b></p><img src='12-acc-51.jpg' onerror=\"this.style.display='none'\"><p><b>52.રોકડ પ્રવાહનો મોટો દાખલો</b></p><img src='12-acc-52.jpg' onerror=\"this.style.display='none'\">";
-PAPERS["12 Commerce GSEB Gujarati"]["અર્થશાસ્ત્ર"]+="<h3>વિભાગ D ફોટા 41-47</h3><img src='12-eco-41.jpg' onerror=\"this.style.display='none'\"><img src='12-eco-42.jpg' onerror=\"this.style.display='none'\"><img src='12-eco-43.jpg' onerror=\"this.style.display='none'\"><img src='12-eco-44.jpg' onerror=\"this.style.display='none'\"><img src='12-eco-45.jpg' onerror=\"this.style.display='none'\"><img src='12-eco-46.jpg' onerror=\"this.style.display='none'\"><img src='12-eco-47.jpg' onerror=\"this.style.display='none'\">";
-PAPERS["12 Commerce GSEB Gujarati"]["અર્થશાસ્ત્ર"]=PAPERS["12 Commerce GSEB Gujarati"]["અર્થશાસ્ત્ર"].replace(/12-eco-(3[1-9]|40|4[89]|5[0-2])\.jpg/g,"12-eco-$1.jpg.jpg");
-PAPERS["12 Commerce GSEB Gujarati"]["વાણિજ્ય વ્યવસ્થા"]="<h3>વિભાગ A MCQ 1-20</h3><p>1.સંચાલન 2.સિદ્ધાંતો 3.આયોજન 4.વ્યવસ્થાતંત્ર 5.કર્મચારી વ્યવસ્થા 6.દોરવણી 7.સંકલન 8.અંકુશ 9.નાણાકીય સંચાલન 10.મૂડી માળખું 11.નાણાકીય બજાર 12.શેર બજાર 13.બજાર પ્રક્રિયા 14.પેદાશ 15.કિંમત 16.વિતરણ 17.અભિવૃદ્ધિ 18.ગ્રાહક સુરક્ષા 19.ગ્રાહકના હક 20.ફરિયાદ</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21.સંચાલન એટલે શું 22.આયોજન 23.સત્તા સોંપણી 24.ભરતી 25.તાલીમ 26.નેતૃત્વ 27.પ્રેરણા 28.માહિતીસંચાર 29.અંકુશ 30.બજાર</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31.સંચાલનનું મહત્વ 32.ટેલરના સિદ્ધાંતો 33.ફેયોલના સિદ્ધાંતો 34.આયોજનની મર્યાદા 35.ઔપચારિક વ્યવસ્થા 36.ભરતીના સ્ત્રોત 37.નેતૃત્વના પ્રકાર 38.અંકુશના તબક્કા 39.નાણાકીય નિર્ણયો 40.ગ્રાહક સુરક્ષાનું મહત્વ</p><h3>વિભાગ D લાંબા 41-47</h3><p>41.સંચાલનના કાર્યો 42.આયોજનની પ્રક્રિયા 43.વ્યવસ્થાતંત્રના પ્રકાર 44.કર્મચારી પસંદગી 45.દોરવણીના તત્વો 46.મૂડી માળખાના પરિબળો 47.બજાર મિશ્રણ</p><h3>વિભાગ E નિબંધ 48-52</h3><p>48.સંચાલનના સિદ્ધાંતો 49.આયોજન 50.નાણાકીય બજાર 51.બજાર પ્રક્રિયા 52.ગ્રાહક સુરક્ષા</p>";
-PAPERS["12 Commerce GSEB Gujarati"]["આંકડાશાસ્ત્ર"]="<h3>વિભાગ A MCQ 1-20</h3><p>1.સૂચક આંક 2.લાસ્પેયર 3.પાશે 4.ફિશર 5.સહસંબંધ 6.કાર્લ પિયર્સન 7.ક્રમાંક સહસંબંધ 8.નિયતસંબંધ 9.સામયિક શ્રેણી 10.વલણ 11.સંભાવના 12.યાદચ્છિક ચલ 13.દ્વિપદી વિતરણ 14.પ્રામાણ્ય વિતરણ 15.લક્ષ 16.વિકલન 17.સંકલન 18.મધ્યક 19.પ્રમાણિત વિચલન 20.સંભાવનાના નિયમો</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21.સૂચક આંક 22.સહસંબંધ 23.નિયતસંબંધ 24.સામયિક શ્રેણી 25.સંભાવના 26.અપેક્ષિત કિંમત 27.દ્વિપદી વિતરણ 28.પ્રામાણ્ય વક્ર 29.લક્ષ 30.વિકલન</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31.સૂચક આંકનો દાખલો 32.સહસંબંધનો દાખલો 33.ક્રમાંક સહસંબંધ 34.નિયતસંબંધ રેખા 35.વલણનો દાખલો 36.સંભાવનાનો દાખલો 37.યાદચ્છિક ચલ 38.દ્વિપદીનો દાખલો 39.પ્રામાણ્યનો દાખલો 40.લક્ષનો દાખલો</p><h3>વિભાગ D લાંબા 41-47</h3><p>41.જીવનનિર્વાહ સૂચક આંક 42.સહસંબંધ 43.નિયતસંબંધ 44.સામયિક શ્રેણી 45.સંભાવના 46.દ્વિપદી વિતરણ 47.પ્રામાણ્ય વિતરણ</p><h3>વિભાગ E નિબંધ 48-52</h3><p>48.સૂચક આંક 49.નિયતસંબંધ 50.સામયિક શ્રેણી 51.સંભાવના 52.વિકલન અને સંકલન</p>";
-PAPERS["12 Commerce GSEB Gujarati"]["SP"]="<h3>વિભાગ A MCQ 1-20</h3><p>1 થી 20. MCQ</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21 થી 30. એક વાક્યમાં જવાબ</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31 થી 40. ટૂંકા પ્રશ્નો</p><h3>વિભાગ D લાંબા 41-47</h3><p>41 થી 47. લાંબા પ્રશ્નો, પત્રલેખન</p><h3>વિભાગ E નિબંધ 48-52</h3><p>48 થી 52. નિબંધ પ્રકારના પ્રશ્નો</p>";
-PAPERS["12 Commerce GSEB Gujarati"]["ગુજરાતી"]="<h3>વિભાગ A MCQ 1-20</h3><p>1 થી 20. ગદ્ય-પદ્ય MCQ</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21 થી 30. એક વાક્યમાં જવાબ</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31 થી 40. ટૂંકા પ્રશ્નો</p><h3>વિભાગ D લાંબા 41-47</h3><p>41 થી 47. લાંબા પ્રશ્નો, કાવ્ય સમજૂતી</p><h3>વિભાગ E નિબંધ 48-52</h3><p>48.નિબંધ 49.પત્રલેખન 50.અહેવાલ 51.વિચાર વિસ્તાર 52.ગદ્ય સમીક્ષા</p>";
-PAPERS["12 Commerce GSEB Gujarati"]["અંગ્રેજી"]="<h3>Section A MCQ 1-20</h3><p>1 to 20. Reading and Grammar MCQ</p><h3>Section B One Line 21-30</h3><p>21 to 30. Short Answers</p><h3>Section C Short 31-40</h3><p>31 to 40. Textual Questions</p><h3>Section D Long 41-47</h3><p>41 to 47. Long Questions, Poem</p><h3>Section E Writing 48-52</h3><p>48.Essay 49.Letter 50.Report 51.Paragraph 52.Summary</p>";
-PAPERS["10 GSEB Gujarati"]["ગણિત"]="<h3>વિભાગ A MCQ 1-20</h3><p>1.યુક્લિડ 2.બહુપદી 3.સુરેખ સમીકરણ 4.દ્વિઘાત સમીકરણ 5.સમાંતર શ્રેણી 6.ત્રિકોણ 7.યામ ભૂમિતિ 8.ત્રિકોણમિતિ 9.ઊંચાઈ-અંતર 10.વર્તુળ 11.રચના 12.ક્ષેત્રફળ 13.પૃષ્ઠફળ-ઘનફળ 14.આંકડાશાસ્ત્ર 15.સંભાવના 16.સરેરાશ 17.મધ્યસ્થ 18.બહુલક 19.અવયવ 20.ઘાતાંક</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21 થી 30. ટૂંકા દાખલા</p><h3>વિભાગ C ટૂંકા દાખલા 31-40</h3><p>31.સમીકરણ 32.શ્રેણી 33.ત્રિકોણ 34.યામ ભૂમિતિ 35.ત્રિકોણમિતિ 36.વર્તુળ 37.ક્ષેત્રફળ 38.ઘનફળ 39.આંકડાશાસ્ત્ર 40.સંભાવના</p><h3>વિભાગ D દાખલા 41-47</h3><p>41.દ્વિઘાત સમીકરણ 42.સમાંતર શ્રેણી 43.ત્રિકોણનો પ્રમેય 44.ઊંચાઈ-અંતર 45.રચના 46.પૃષ્ઠફળ-ઘનફળ 47.આંકડાશાસ્ત્ર</p><h3>વિભાગ E મોટા દાખલા 48-52</h3><p>48.સુરેખ સમીકરણ 49.ત્રિકોણ 50.ત્રિકોણમિતિ 51.વર્તુળ 52.સંભાવના</p>";
-PAPERS["10 GSEB Gujarati"]["વિજ્ઞાન"]="<h3>વિભાગ A MCQ 1-20</h3><p>1.રાસાયણિક પ્રક્રિયા 2.એસિડ-બેઇઝ 3.ધાતુ-અધાતુ 4.કાર્બન 5.આવર્ત કોષ્ટક 6.જૈવિક ક્રિયાઓ 7.નિયંત્રણ-સંકલન 8.પ્રજનન 9.આનુવંશિકતા 10.પ્રકાશ 11.માનવ આંખ 12.વિદ્યુત 13.ચુંબકત્વ 14.ઊર્જા સ્ત્રોત 15.પર્યાવરણ 16.પાચન 17.શ્વસન 18.રુધિરાભિસરણ 19.ઉત્સર્જન 20.અંતઃસ્ત્રાવી ગ્રંથિ</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21 થી 30. એક વાક્યમાં જવાબ</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31 થી 40. ટૂંકા પ્રશ્નો, આકૃતિ</p><h3>વિભાગ D લાંબા 41-47</h3><p>41.એસિડ-બેઇઝ 42.ધાતુ 43.કાર્બન સંયોજનો 44.જૈવિક ક્રિયાઓ 45.પ્રકાશ 46.વિદ્યુત 47.ચુંબકત્વ</p><h3>વિભાગ E નિબંધ 48-52</h3><p>48.રાસાયણિક પ્રક્રિયા 49.પ્રજનન 50.આનુવંશિકતા 51.વિદ્યુત 52.પર્યાવરણ</p>";
-PAPERS["10 GSEB Gujarati"]["સામાજિક વિજ્ઞાન"]="<h3>વિભાગ A MCQ 1-20</h3><p>1.સંસાધન 2.કૃષિ 3.ઉદ્યોગ 4.પરિવહન 5.ઇતિહાસ 6.સ્વાતંત્ર્ય સંગ્રામ 7.બંધારણ 8.લોકશાહી 9.અર્થતંત્ર 10.બજાર 11.નકશો 12.ભૂગોળ 13.જળ સંસાધન 14.ખનીજ 15.ઊર્જા 16.વસ્તી 17.ગ્રાહક 18.બેંક 19.સરકાર 20.ન્યાયતંત્ર</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21 થી 30. એક વાક્યમાં જવાબ</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31 થી 40. ટૂંકા પ્રશ્નો</p><h3>વિભાગ D લાંબા 41-47</h3><p>41.કૃષિ 42.ઉદ્યોગ 43.સ્વાતંત્ર્ય સંગ્રામ 44.બંધારણ 45.લોકશાહી 46.અર્થતંત્ર 47.નકશા કાર્ય</p><h3>વિભાગ E નિબંધ 48-52</h3><p>48.ઇતિહાસ 49.ભૂગોળ 50.નાગરિકશાસ્ત્ર 51.અર્થશાસ્ત્ર 52.નકશો</p>";
-PAPERS["10 GSEB Gujarati"]["અંગ્રેજી"]="<h3>Section A MCQ 1-20</h3><p>1 to 20. Reading, Grammar MCQ</p><h3>Section B One Line 21-30</h3><p>21 to 30. Short Answers</p><h3>Section C Short 31-40</h3><p>31 to 40. Textual Questions</p><h3>Section D Long 41-47</h3><p>41 to 47. Long Questions, Poem</p><h3>Section E Writing 48-52</h3><p>48.Essay 49.Letter 50.Report 51.Paragraph 52.Summary</p>";
-PAPERS["10 GSEB Gujarati"]["સંસ્કૃત"]="<h3>વિભાગ A MCQ 1-20</h3><p>1 થી 20. MCQ</p><h3>વિભાગ B એક વાક્ય 21-30</h3><p>21 થી 30. એક વાક્યમાં જવાબ</p><h3>વિભાગ C ટૂંકા 31-40</h3><p>31 થી 40. ટૂંકા પ્રશ્નો, અનુવાદ</p><h3>વિભાગ D લાંબા 41-47</h3><p>41 થી 47. લાંબા પ્રશ્નો, શ્લોક સમજૂતી</p><h3>વિભાગ E નિબંધ 48-52</h3><p>48 થી 52. વ્યાકરણ, નિબંધ</p>";
-function showPaper(faculty){
-let s=PAPERS[faculty];let h="";
-if(!s){h="<p>તૈયાર થાય છે</p>";}
-else{for(let sub in s){h+="<details style='border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0'><summary style='font-size:18px;font-weight:bold;color:#0b6e4f'>"+sub+"</summary>"+(s[sub]||"<p>આ વિષયનું મટીરીયલ તૈયાર થાય છે.</p>")+"</details>";}}
-document.getElementById('paperContent').innerHTML=h;
-}
-</script>
-</body>
-</html>
+</script></body></html>
