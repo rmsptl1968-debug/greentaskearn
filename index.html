@@ -775,5 +775,61 @@ window.addEventListener('load', function(){
 
 </div>
 <!-- VIDEO SAMAPT -->
+<script>
+// ID form ne My Brain Test ni andar mukyu
+window.addEventListener('load', function(){
+  var box = document.getElementById('my-join-box');
+  var btn = document.querySelector("a[onclick*='mybraintest']");
+  if(box && btn){ btn.parentNode.insertBefore(box, btn.nextSibling); }
+  if(box){ box.style.display = 'none'; }
+});
+function goToTest(page){
+  var box = document.getElementById('my-join-box');
+  if(localStorage.getItem('myActivated') !== 'yes'){
+    if(box){ box.style.display = 'block'; box.scrollIntoView({behavior:'smooth'}); }
+    return false;
+  }
+  if(getBrainTestCount() >= 4){
+    if(box){ box.style.display = 'block'; }
+    showBrainTestLock();
+    return false;
+  }
+  var myID = localStorage.getItem('myID');
+  var c = getBrainTestCount() + 1;
+  localStorage.setItem('braintest_count_' + myID, c);
+  alert("🧠 My Brain Test શરૂ થાય છે.\nતમારી ID: " + myID + "\nઆ બાળક નંબર: " + c + "/4");
+  window.location.href = page;
+  return true;
+}
+</script>
+<script>
+// Badhi Ad ne My Business Ad button ni andar mukyu
+window.addEventListener('load', function(){
+  var heads = document.querySelectorAll('h1,h2,h3,div,p');
+  var adBox = null;
+  for(var i=0;i<heads.length;i++){
+    if(heads[i].children.length===0 && heads[i].textContent.indexOf('FREE Ad') > -1){
+      adBox = heads[i].parentNode;
+      break;
+    }
+  }
+  if(!adBox) return;
+  var btn = document.createElement('button');
+  btn.innerHTML = '📢 My Business Ad';
+  btn.style.cssText = 'display:block;width:92%;margin:15px auto;padding:16px;background:#1565c0;color:red;font-size:22px;font-weight:bold;border:3px solid red;border-radius:14px;cursor:pointer;';
+  adBox.parentNode.insertBefore(btn, adBox);
+  adBox.style.display = 'none';
+  btn.onclick = function(){
+    if(adBox.style.display === 'none'){
+      adBox.style.display = 'block';
+      btn.innerHTML = '📢 My Business Ad બંધ કરો';
+      adBox.scrollIntoView({behavior:'smooth'});
+    } else {
+      adBox.style.display = 'none';
+      btn.innerHTML = '📢 My Business Ad';
+    }
+  };
+});
+</script>
 </body>
 </html>
