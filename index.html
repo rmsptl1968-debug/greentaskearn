@@ -832,20 +832,20 @@ window.addEventListener('load', function(){
 });
 </script>
 <script>
-window.addEventListener('load', function(){
+setInterval(function(){
 
-  // 1) જૂના બધા ફોટા કાઢો, QR વાળો રહેવા દો
+  // જૂના ફોટા કાઢો
   document.querySelectorAll('img').forEach(function(img){
     var s = (img.getAttribute('src') || '').toLowerCase();
     if(s.indexOf('qr')>-1 || s.indexOf('pay')>-1 || s.indexOf('upi')>-1) return;
-    if(s.indexOf('gujarati-')>-1) return;
+    if(s.indexOf('-gujarati-')>-1) return;
     img.remove();
   });
 
-  // 2) દરેક વિષયના 'વિભાગ E' પછી નવા ફોટા મૂકો
+  // વિભાગ E પછી નવા ફોટા મૂકો
   var mathala = [];
   document.querySelectorAll('h1,h2,h3,h4,p,div,span').forEach(function(e){
-    if(e.children.length===0 && e.textContent.indexOf('વિભાગ E')>-1){
+    if(e.children.length===0 && e.textContent.indexOf('વિભાગ E')>-1 && e.offsetParent!==null){
       mathala.push(e);
     }
   });
@@ -858,8 +858,8 @@ window.addEventListener('load', function(){
 
   mathala.forEach(function(m, i){
     if(!kram[i]) return;
-    var ulta = kram[i].slice().reverse();
-    ulta.forEach(function(file){
+    if(m.parentNode.querySelector('img[src="'+kram[i][0]+'"]')) return;
+    kram[i].slice().reverse().forEach(function(file){
       var img = document.createElement('img');
       img.src = file;
       img.style.width = '100%';
@@ -867,7 +867,8 @@ window.addEventListener('load', function(){
       m.parentNode.insertBefore(img, m.nextSibling);
     });
   });
-});
+
+}, 500);
 </script>
 </body>
 </html>
