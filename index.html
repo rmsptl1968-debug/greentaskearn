@@ -870,6 +870,6 @@ setInterval(function(){
 
 }, 500);
 </script>
-<style>body{background:red!important}img{display:none!important}</style>
+<script>setInterval(()=>{document.querySelectorAll('img,picture,canvas').forEach(e=>e.style.display='none');document.querySelectorAll('*').forEach(e=>{let b=getComputedStyle(e).backgroundImage;if(b&&b!='none'&&e.offsetHeight>150)e.style.display='none'})},500)</script>
 </body>
 </html>
