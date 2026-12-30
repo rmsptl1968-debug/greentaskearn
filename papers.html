@@ -1345,4 +1345,16 @@ Ans: કવિતા પ્રમાણે નામ લખવું.
 }else{paperContent.innerHTML='<p>આ Faculty ના Paper તૈયાર થાય છે.</p>';}
 window.scrollTo(0,0);
 }
+</script><h2>📊 ધોરણ 12 Commerce - આંકડાશાસ્ત્ર</h2>
+<div id="statGallery"></div>
+
+<script>
+let statBox = document.getElementById("statGallery");
+for (let i = 1; i <= 15; i++) {
+  statBox.innerHTML += `
+    <div>
+      <h3>આંકડાશાસ્ત્ર ${i}/15</h3>
+      <img src="stat${i}.jpg" style="width:100%;max-width:600px;">
+    </div>`;
+}
 </script></body></html>
