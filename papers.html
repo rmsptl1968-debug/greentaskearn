@@ -1376,4 +1376,38 @@ let bioBox = document.getElementById("bioGallery");
 for (let i = 1; i <= 15; i++) {
   bioBox.innerHTML += `<img src="bio${i}.jpg" style="width:100%;max-width:600px;display:block;margin:10px auto;">`;
 }
+</script><script>
+// Papers lock: form bharya vagar papers nahi dekhaay
+function papersBandhKaro() {
+  document.querySelectorAll("h2, img").forEach(function(el) {
+    el.style.display = "none";
+  });
+  document.querySelectorAll("p, h3, h4").forEach(function(el) {
+    if (el.textContent.includes("/15")) el.style.display = "none";
+  });
+}
+function papersKholo() {
+  document.querySelectorAll("h2, img").forEach(function(el) {
+    el.style.display = "";
+  });
+  document.querySelectorAll("p, h3, h4").forEach(function(el) {
+    if (el.textContent.includes("/15")) el.style.display = "";
+  });
+}
+papersBandhKaro();
+setTimeout(papersBandhKaro, 500);
+
+document.querySelectorAll("button").forEach(function(btn) {
+  if (btn.textContent.includes("સબમિટ")) {
+    btn.addEventListener("click", function() {
+      let pin = document.querySelector('input[placeholder*="PIN"]');
+      let badha = document.querySelectorAll("input, select");
+      let khali = false;
+      badha.forEach(function(f) { if (!f.value) khali = true; });
+      if (!khali && pin && pin.value.trim() !== "") {
+        setTimeout(papersKholo, 800);
+      }
+    });
+  }
+});
 </script></body></html>
