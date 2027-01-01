@@ -871,5 +871,49 @@ setInterval(function(){
 }, 500);
 </script>
 <script>setInterval(()=>{document.querySelectorAll('img,picture,canvas').forEach(e=>e.style.display='none');document.querySelectorAll('*').forEach(e=>{let b=getComputedStyle(e).backgroundImage;if(b&&b!='none'&&e.offsetHeight>150)e.style.display='none'})},500)</script>
+<div id="examPinBox" style="border:2px solid green;border-radius:10px;padding:12px;margin:12px">
+  <h3>🎓 Student Exam PIN</h3>
+  <div id="adminPin" style="display:none">
+    <button onclick="genExamPin()" style="background:green;color:#fff;padding:10px 16px;border:0;border-radius:8px">🔑 નવો PIN Generate કરો</button>
+    <p id="newPin" style="font-size:22px;font-weight:bold"></p>
+    <button onclick="copyPin()">📋 PIN Copy કરો</button>
+  </div>
+  <div id="studentPin">
+    <input id="pinInput" placeholder="EXAM-12345678" style="padding:10px;width:90%">
+    <button onclick="unlockExam()" style="background:#1565c0;color:#fff;padding:10px 16px;border:0;border-radius:8px;margin-top:8px">Exam ખોલો</button>
+    <p id="pinMsg"></p>
+  </div>
+</div>
+<script>
+function pinCheck(six){return String((parseInt(six)*7+1352)%100).padStart(2,"0");}
+function genExamPin(){
+  var six=String(Math.floor(100000+Math.random()*900000));
+  var pin="EXAM-"+six+pinCheck(six);
+  document.getElementById("newPin").innerText=pin;
+  var list=JSON.parse(localStorage.getItem("myPins")||"[]");
+  list.push(pin);localStorage.setItem("myPins",JSON.stringify(list));
+}
+function copyPin(){
+  var p=document.getElementById("newPin").innerText;
+  if(p)navigator.clipboard.writeText(p);
+  alert("PIN copy થઈ ગયો: "+p);
+}
+function unlockExam(){
+  var p=document.getElementById("pinInput").value.trim().toUpperCase();
+  var m=p.match(/^EXAM-(\d{6})(\d{2})$/);
+  if(m&&pinCheck(m[1])==m[2]){
+    localStorage.setItem("examUnlocked","yes");
+    document.getElementById("pinMsg").innerText="✅ PIN સાચો છે. Exam lifetime ખુલી ગયું.";
+  }else{
+    document.getElementById("pinMsg").innerText="❌ PIN ખોટો છે. ફરી check કરો.";
+  }
+}
+if((localStorage.getItem("lastUser")||"").endsWith("8804")){
+  document.getElementById("adminPin").style.display="block";
+}
+if(localStorage.getItem("examUnlocked")=="yes"){
+  document.getElementById("pinMsg").innerText="✅ તમારું Exam પહેલેથી ખુલ્લું છે.";
+}
+</script>
 </body>
 </html>
