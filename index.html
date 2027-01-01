@@ -915,5 +915,24 @@ if(localStorage.getItem("examUnlocked")=="yes"){
   document.getElementById("pinMsg").innerText="✅ તમારું Exam પહેલેથી ખુલ્લું છે.";
 }
 </script>
+<script>
+document.getElementById("adminPanel").insertAdjacentHTML("afterbegin",
+'<div class="card"><h3>🔑 Create PIN - Student Exam</h3>'+
+'<button class="btn" onclick="createPinAdmin()" style="background:green;color:#fff">Create PIN</button>'+
+'<p id="adminNewPin" style="font-size:24px;font-weight:bold"></p>'+
+'<button class="btn" onclick="copyAdminPin()">📋 PIN Copy કરો</button></div>');
+function createPinAdmin(){
+  var six=String(Math.floor(100000+Math.random()*900000));
+  var pin="EXAM-"+six+pinCheck(six);
+  document.getElementById("adminNewPin").innerText=pin;
+  var list=JSON.parse(localStorage.getItem("myPins")||"[]");
+  list.push(pin);localStorage.setItem("myPins",JSON.stringify(list));
+}
+function copyAdminPin(){
+  var p=document.getElementById("adminNewPin").innerText;
+  if(p){navigator.clipboard.writeText(p);alert("PIN copy થઈ ગયો: "+p);}
+  else alert("પહેલા Create PIN દબાવો સર");
+}
+</script>
 </body>
 </html>
