@@ -1410,4 +1410,32 @@ document.querySelectorAll("button").forEach(function(btn) {
     });
   }
 });
+</script><script>
+(function(){
+  var sel=null;
+  document.querySelectorAll("select").forEach(function(s){
+    if(s.innerText.indexOf("Commerce")>-1) sel=s;
+  });
+  if(!sel) return;
+  function applyFilter(){
+    var txt=sel.options[sel.selectedIndex].text;
+    var stream="";
+    ["Science","Commerce","Arts"].forEach(function(w){
+      if(txt.indexOf(w)>-1) stream=w;
+    });
+    document.querySelectorAll("h2").forEach(function(h){
+      var hasStream=false;
+      ["Science","Commerce","Arts"].forEach(function(w){
+        if(h.innerText.indexOf(w)>-1) hasStream=true;
+      });
+      if(!hasStream) return;
+      var show=(!stream || h.innerText.indexOf(stream)>-1);
+      h.style.display=show?"":"none";
+      var nxt=h.nextElementSibling;
+      if(nxt) nxt.style.display=show?"":"none";
+    });
+  }
+  sel.addEventListener("change",applyFilter);
+  applyFilter();
+})();
 </script></body></html>
